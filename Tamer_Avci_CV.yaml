@@ -1,0 +1,114 @@
+cv:
+  name: Tamer Avci
+  location: Seattle, WA
+  email: tameravci@protonmail.com
+  website: https://tameravci.com/
+  social_networks:
+    - network: GitHub
+      username: tameravci
+    - network: LinkedIn
+      username: tameravci
+  sections:
+    experience:
+      - company: '[Hunter Technologies](https://huntertechhq.com)'
+        position: Founder
+        location: Seattle, WA
+        start_date: 2025-08
+        end_date: present
+        highlights:
+          - 'Built [Echoes](https://callechoes.com), a live voice translation service that calls phones in 53 countries. Designed the real-time audio pipeline (WebRTC, WebSockets, Twilio) and chose its speech models through side-by-side field tests'
+          - 'Built [Postlane](https://usepostlane.com), an MCP server that lets AI agents print and mail letters, with human payment approval, idempotent orders, and failure recovery'
+          - Run each product in production with automated tests, monitoring, and fraud limits. Consult for startups
+      - company: '[Header](https://joinheader.com)'
+        position: Co-Founder
+        location: Seattle, WA
+        start_date: 2025-09
+        end_date: 2026-12
+        highlights:
+          - Built an LLM pipeline that collects RSS, YouTube, podcasts, newsletters, and X posts, transcribes audio, and writes personalized newsletters with links to each source
+          - Shipped a public API and agent skill that brief coding agents in about 800 tokens, compared with 10,000+ for raw feeds. Ran experiments on agent configurations to cut token spend and improve reliability
+      - company: Amazon [One](https://www.aboutamazon.com/news/innovation-at-amazon/introducing-amazon-one-a-new-innovation-to-make-everyday-activities-effortless) -- Amazon Web Services (AWS)
+        position: Senior Software Engineer (L6)
+        location: Seattle, WA
+        start_date: 2019-01
+        end_date: 2025-02
+        highlights:
+          - Lead engineer on Amazon One Payments - biometric based contactless payment/wallet solution. Designed and implemented critical path on- and off-card software for payments
+          - Experienced in developing, testing, and certifying secure applets for JavaCard OS using standards like EMVCo, GlobalPlatform 2.x, Mifare and communication protocols ISO7816 and ISO14443
+          - Engineered a distributed and scalable OTA solution for SE provisioning and applet deployments. Managed card contents securely using multiple security domains and secure channels (e.g. SCP03)
+          - Developed Android services using Bluetooth Low Energy (BLE) libraries
+      - company: Physical Stores ([Go](https://web.archive.org/web/20180218193942/https://www.amazon.com/b?node=16008589011), Fresh, Books) -- Amazon.com, Inc.
+        position: Software Engineer (L4-L5)
+        location: Seattle, WA
+        start_date: 2016-07
+        end_date: 2019-01
+        highlights:
+          - Full-stack development of various distributed services on AWS, including content management systems and associate tools. Automated content curation through machine learning (reduced manual curation efforts by more than 60%)
+          - Participated in the full development cycle, end-to-end, from design, implementation, and testing to documentation, 
+            delivery and maintenance through oncall rotation
+      - company: McKinsey & Company
+        position: Research Analyst Summer Intern
+        location: Istanbul, Turkey
+        start_date: 2015-06
+        end_date: 2015-09
+        highlights:
+          - Developed forecasting models and macros using Excel and R to assist due diligence on a consumer goods company
+      - company: MetiStudy -- Online Tutoring App
+        position: Founder/Side-hustle
+        location: Atlanta, GA
+        start_date: 2014-01
+        end_date: 2014-07
+        highlights:
+          - Developed a webapp using Flask to match college students with tutors according to their desired price range
+    patents:
+      - title: 'Token-Based Biometric Payment Processing System [US-12639714-B1](https://patents.google.com/patent/US12639714B1/en)'
+        authors: [Tamer Avci,Priyank Gandhi,Aditya Goel,Aneeta Bhattacharyya]
+        date: 2026-05-26
+      - title: 'Stateless Secure Payment System [US-11625725-B1](https://patents.google.com/patent/US11625725B1/en?oq=US-11625725-B1)'
+        authors: [Jordan Tyler Williams,Sarath Geethakumar,Aneeta Bhattacharyya,Tamer Avci,Venkatraman Srinivasan,Sanjay Kumar Dash]
+        date: 2023-04-11
+    education:
+      - institution: Emory University
+        area: Computer Science (4-year degree completed in 3 years)
+        degree: BS
+        start_date: 2013-08
+        end_date: 2016-05
+        highlights:
+          - '**GPA**: 3.76/4.0'
+          - '**Notable Coursework:** (Grad-level) Systems Programming, (Grad-level) Theory of Computation, Optimization Theory, Statistics, Data Mining'
+design:
+  theme: sb2nov
+  font: Latin Modern Serif
+  font_size: 10pt
+  page_size: letterpaper
+  color: '#004f90'
+  disable_external_link_icons: false
+  disable_page_numbering: false
+  page_numbering_style: NAME - Page PAGE_NUMBER of TOTAL_PAGES
+  disable_last_updated_date: false
+  last_updated_date_style: Last updated in TODAY
+  header_font_size: 21 pt
+  text_alignment: justified
+  seperator_between_connections: ''
+  use_icons_for_connections: true
+  margins:
+    page:
+      top: 1.3 cm
+      bottom: 1.3 cm
+      left: 1.6 cm
+      right: 1.6 cm
+    section_title:
+      top: 0.22 cm
+      bottom: 0.16 cm
+    entry_area:
+      left_and_right: 0.2 cm
+      vertical_between: 0.14 cm
+      date_and_location_width: 4.5 cm
+    highlights_area:
+      top: 0.06 cm
+      left: 0.4 cm
+      vertical_between_bullet_points: 0.06 cm
+    header:
+      vertical_between_name_and_connections: 0.2 cm
+      bottom: 0.2 cm
+      horizontal_between_connections: 0.5 cm

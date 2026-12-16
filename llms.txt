@@ -13,7 +13,7 @@ He has a niche specialty in JavaCard applets and smart-card standards (GlobalPla
 - [Hunter Technologies](https://huntertechhq.com/): The other apps and services Tamer builds and offers.
 
 ## AWS experience
-- [Amazon One](https://one.amazon.com/): The world's fastest, fully contactless biometric-based entry and payment system
+- [Amazon One](https://www.aboutamazon.com/news/innovation-at-amazon/introducing-amazon-one-a-new-innovation-to-make-everyday-activities-effortless): The world's fastest, fully contactless biometric-based entry and payment system
 - [Amazon Go](https://en.wikipedia.org/wiki/Amazon_Go): The first-ever computer-vision-based checkoutless store
 - [Amazon Books](https://en.wikipedia.org/wiki/Amazon_Books): Amazon's physical retail bookstore
 
