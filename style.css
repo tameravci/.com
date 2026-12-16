@@ -24,7 +24,7 @@ img {
 .profile-image {
   display: block;
   margin: 0 auto 1em auto;
-  height: 240px;
+  height: 360px;
   width: auto;
 }
 
@@ -171,4 +171,71 @@ a:visited {
   width: 26px;
   height: 26px;
   fill: currentColor;
+}
+
+/* --- Section index --- */
+html {
+  scroll-behavior: smooth;
+}
+
+#content h3[id] {
+  scroll-margin-top: 1em;
+}
+
+/* The last sections cannot reach the top on tall screens, so mark the target */
+#content h3:target {
+  color: #bb86fc;
+}
+
+.light-mode #content h3:target {
+  color: #0000EE;
+}
+
+/* Phones and narrow windows: a centered row under the icons */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em 1em;
+  font-size: 0.85em;
+}
+
+.toc a,
+.toc a:visited {
+  color: #9a9a9a;
+  text-decoration: none;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  color: #bb86fc;
+}
+
+.light-mode .toc a,
+.light-mode .toc a:visited {
+  color: #666;
+  text-decoration: none;
+}
+
+.light-mode .toc a:hover,
+.light-mode .toc a:focus-visible {
+  color: #0000EE;
+}
+
+/* Wide screens: fixed to the left of the photo */
+@media (min-width: 960px) {
+  .toc {
+    position: fixed;
+    top: 4em;
+    right: calc(50% + 19.5em);
+    flex-direction: column;
+    gap: 0.7em;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
