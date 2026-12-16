@@ -40,7 +40,10 @@
   const topOf = el => scrollY + el.getBoundingClientRect().top - (files[0].el.contains(el) && el === files[0].el ? 999 : 64);
   function openFile(f, push) {
     if (push !== false) history.pushState(null, '', f === files[0] ? location.pathname : '#' + f.el.id);
-    glide(f === files[0] ? 0 : topOf(f.el), () => {
+    const y = Math.max(0, Math.min(limit(), f === files[0] ? 0 : topOf(f.el)));
+    opened = { file: f, y };
+    glide(y, () => {
+      queue();
       const h = f.el.querySelector('h2');
       if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     });
@@ -54,13 +57,15 @@
   /* ---------- status line ---------- */
   const msg = $('#msg'), slFile = $('#sl-file'), slPos = $('#sl-pos'), slPct = $('#sl-pct');
   function say(text, error) { msg.textContent = text || ' '; msg.classList.toggle('err', !!error); }
-  let current = files[0], queued = false;
+  let current = files[0], opened = null, queued = false;
   function status() {
     queued = false;
-    const mark = innerHeight * .4, max = limit();
+    const max = limit();
     const end = max - scrollY < 2 && max > 0;
-    current = files.filter(f => f.el.getBoundingClientRect().top < mark).pop() || files[0];
-    let i = lines.findIndex(l => l.getBoundingClientRect().bottom > 60);
+    // A file stays open until the reader scrolls away, also when it cannot reach the top of the screen.
+    if (opened && !frame && Math.abs(scrollY - opened.y) > 2) opened = null;
+    current = opened ? opened.file : end ? files[files.length - 1] : files.filter(f => f.el.getBoundingClientRect().top < 140).pop() || files[0];
+    let i = opened ? lines.indexOf(opened.file.lines[0]) : lines.findIndex(l => l.getBoundingClientRect().bottom > 60);
     if (i < 0) i = lines.length - 1;
     slFile.textContent = current.name + ' [RO]';
     slPos.textContent = `${(i + 1) * 10},1`;
@@ -165,6 +170,15 @@
     else say(`/${pattern}`.padEnd(24) + `[${hit + 1}/${hits.length}]`);
   }
 
+  /* ---------- power off: back to the normal site ---------- */
+  const off = $('#off');
+  function powerOff() {
+    if (reduced.matches) { location.href = '/'; return; }
+    stop(); off.hidden = false; led.classList.remove('on');
+    setTimeout(() => { location.href = '/'; }, 720);
+  }
+  addEventListener('pageshow', () => { off.hidden = true; }); // the browser's Back button can restore this page
+
   /* ---------- vim command line ---------- */
   const help = $('#help'), exField = $('#ex-field'), exIn = $('#ex-in'), exPrefix = $('#ex-prefix');
   function setHelp(on) { help.hidden = !on; if (on) { help.querySelector('.help-body').focus(); say('"help.txt" [readonly]'); } else say(''); }
@@ -189,13 +203,14 @@
     if (!cmd) { say(''); return; }
     if (/^\d+$/.test(cmd)) return goLine(+cmd);
     if (cmd === '$') return glide(limit());
+    if (/^!\s*(sudo\s+)?(shutdown|poweroff|halt)\b/.test(cmd)) return powerOff();
     const [, word, bang, rest] = cmd.match(/^([a-z]*)(!?)\s*(.*)$/i) || [];
     const is = (full, min) => word.length >= min && full.startsWith(word);
     if (!word) return say(`E492: Not an editor command: ${cmd}`, true);
     if (is('help', 1)) return setHelp(true);
-    if (is('quit', 1) || word === 'qa' || word === 'qall') { if (!help.hidden && word[1] !== 'a') return setHelp(false); location.href = '/'; return; }
+    if (is('quit', 1) || word === 'qa' || word === 'qall') { if (!help.hidden && word[1] !== 'a') return setHelp(false); return powerOff(); }
     if (word === 'wq' || is('write', 1) || is('xit', 1) && word === 'x') {
-      if (word === 'x') { location.href = '/'; return; }
+      if (word === 'x') return powerOff();
       return bang ? say('E212: Can\'t open file for writing', true) : say('E45: \'readonly\' option is set (add ! to override)', true);
     }
     if (is('edit', 1)) {
@@ -237,7 +252,7 @@
     if (combo === 'gg') return use(() => had ? goLine(n) : glide(0));
     if (combo === ']]') return use(() => openFile(files[Math.min(files.length - 1, at + n)]));
     if (combo === '[[') return use(() => openFile(files[Math.max(0, at - n)]));
-    if (combo === 'ZZ' || combo === 'ZQ') return use(() => { location.href = '/'; });
+    if (combo === 'ZZ' || combo === 'ZQ') return use(powerOff);
     if ('g][Z'.includes(k)) { pending = k; return; }
     pending = '';
     if (k === 'j' || k === 'k') return use(() => { stop(); scrollBy({ top: (k === 'j' ? 1 : -1) * n * 28, behavior: 'instant' }); });
@@ -305,6 +320,8 @@
       return print('FILE TYPE MISMATCH');
     }
     if ((m = cmd.match(/^LIST\s*(\d*)$/))) return m[1] ? goLine(+m[1]) : openFile(current);
+    // BYE is the ProDOS command. The others are what people try first.
+    if (/^(BYE|SHUTDOWN\b.*|POWER ?OFF|EXIT|QUIT|LOGOUT|:?Q!?)$/.test(cmd)) return powerOff();
     if (cmd === 'HOME') { log.textContent = ''; return; }
     if (cmd === 'INVERSE') return setBg('light');
     if (cmd === 'NORMAL') return setBg('dark');

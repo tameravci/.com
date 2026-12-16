@@ -46,14 +46,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero { display: grid; grid-template-columns: repeat(2, calc(140 * var(--d))); }
 .screen-text { height: calc(192 * var(--d)); display: flex; flex-direction: column; }
 h1 { font-size: calc(16 * var(--d)); }
-.cmdline-echo { margin-top: calc(8 * var(--d)); }
-.volume { margin: calc(8 * var(--d)) 0; }
+/* The listing uses 2 px dots, so the name and the picture stay larger */
+.cmdline-echo, .volume, .catalog, .ready { font-size: 16px; }
+.cmdline-echo { margin-top: 26px; }
+.volume { margin: 18px 0 14px; }
 .catalog { display: grid; }
-.catalog a, .catalog button, .catalog a:visited { display: block; width: calc(133 * var(--d)); height: calc(8 * var(--d)); color: var(--px); text-decoration: none; text-transform: uppercase; white-space: pre; line-height: 1; }
+.catalog a, .catalog button, .catalog a:visited { display: block; width: 280px; padding: 4px 0; color: var(--px); text-decoration: none; text-transform: uppercase; white-space: pre; line-height: 1; }
 :root[data-bg="light"] .catalog a { color: var(--px); }
 .catalog a:hover, .catalog button:hover, .catalog a:focus-visible, .catalog button:focus-visible, .catalog [aria-pressed="true"],
 :root[data-bg="light"] .catalog a:hover, :root[data-bg="light"] .catalog a:focus-visible { background: var(--px); color: var(--on-px); text-shadow: none; outline: none; }
-.ready { margin-top: calc(8 * var(--d)); }
+.ready { margin-top: 14px; }
 .cursor { animation: flash .54s steps(1) infinite; }
 @keyframes flash { 50% { opacity: 0; } }
 
@@ -74,48 +76,26 @@ h2.px { margin: 0 0 1.5rem; white-space: pre-wrap; }
 h2 b { font-weight: 400; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--px); color: var(--on-px); text-shadow: none; box-shadow: 0 0 0 var(--d) var(--px); }
 h2:focus { outline: none; }
 .intro { grid-column: 1 / -1; margin-top: 2.5rem; }
-.listing { padding-left: calc(28 * var(--d)); }
+/* "]RUN " is 5 columns of 7 dots, and each letter starts 1 dot in: text and heading share a left edge */
+.listing { padding-left: calc(36 * var(--d)); }
 .listing > * { position: relative; margin: 0 0 1.1em; max-width: 72ch; counter-increment: line 10; }
 .listing > *::before { content: counter(line); position: absolute; right: calc(100% + 7 * var(--d)); top: .42em; font: 400 calc(8 * var(--d) * .6667)/1 "Forty Column", monospace; color: var(--dim); }
 .nonu .listing { padding-left: 0; }
 .nonu .listing > *::before { content: none; }
 .desc { color: var(--dim); }
-.listing pre { font: inherit; font-size: .82em; line-height: 1.5; overflow-x: auto; max-width: 100%; }
-.listing pre::before { top: .1em; }
-
-/* --- 5.25 inch disks --- */
-.disks { list-style: none; margin: 1.75rem 0 0; padding: 0 0 0 calc(28 * var(--d)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
-.nonu .disks { padding-left: 0; }
-.disks p { margin: .8rem 0 0; font-size: .88rem; line-height: 1.45; }
-.disk, .disk:hover, :root[data-bg="light"] .disk:hover { position: relative; display: block; background: none; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
-.disk:hover, .disk:focus-visible { transform: translateY(-10px); }
-.disk svg { display: block; width: 100%; height: auto; overflow: visible; }
-.jacket { fill: #0e2a19; stroke: var(--px); stroke-width: 1; }
-.hub { fill: none; stroke: var(--dim); }
-.label { fill: var(--px); }
-.rule { stroke: var(--on-px); stroke-opacity: .3; stroke-width: .6; }
-:root[data-colors="amber"]:not([data-bg="light"]) .jacket { fill: #2b1c05; }
-:root[data-colors="white"]:not([data-bg="light"]) .jacket { fill: #1b1f28; }
-.hand { position: absolute; left: 9.500%; top: 5.500%; color: var(--on-px); font: 700 clamp(1.1rem, 2.7vw, 1.65rem)/1.1 "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive; transform: rotate(-1.500deg); }
-:root[data-bg="light"] .jacket { fill: #1b1a1f; stroke: #1b1a1f; }
-:root[data-bg="light"] .hub { stroke: #55535f; }
-:root[data-bg="light"] .label { fill: #f5c91f; }
-:root[data-bg="light"] li:nth-child(2) .label { fill: #7fc241; }
-:root[data-bg="light"] li:nth-child(3) .label { fill: #f08a24; }
-:root[data-bg="light"] .hand { color: #14235c; }
-:root[data-bg="light"] .rule { stroke: #14235c; }
+.listing pre { margin: 0; font: inherit; font-size: .82em; line-height: 1.5; overflow-x: auto; max-width: 100%; }
 
 /* Poster cards from the classroom wall */
-:root[data-bg="light"] h2 b { color: #17161d; background: var(--card); box-shadow: 0 0 0 calc(2 * var(--d)) var(--card); margin-left: calc(2 * var(--d)); }
+:root[data-bg="light"] h2 b { color: #17161d; background: var(--card); box-shadow: 0 0 0 calc(2 * var(--d)) var(--card); }
 #about { --card: #5b9bd5; } #working-on { --card: #f5c91f; } #writing { --card: #7fc241; } #aws { --card: #f08a24; } #contact { --card: #c98bd9; }
 
 /* --- The live prompt --- */
 .hint { margin: 0 0 1.25rem; color: var(--dim); }
-.term { min-height: calc(16 * var(--d)); white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
-#log > div { min-height: calc(8 * var(--d)); }
+.term { --d: 2px; min-height: calc(16 * var(--d)); white-space: normal; cursor: text; }
+#log > div { min-height: calc(8 * var(--d)); white-space: pre-wrap; overflow-wrap: anywhere; }
 #basic { display: flex; }
 .field { position: relative; flex: 1; height: calc(8 * var(--d)); --n: 0; }
-.field input { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; text-transform: uppercase; caret-color: transparent; outline: none; border-radius: 0; text-shadow: inherit; }
+.field input { scroll-margin: 80px 0 calc(var(--chin) + var(--status) + 48px); position: absolute; inset: 0; width: 100%; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; text-transform: uppercase; caret-color: transparent; outline: none; border-radius: 0; text-shadow: inherit; }
 .field .cursor { position: absolute; left: calc(var(--n) * 7 * var(--d)); top: 0; pointer-events: none; }
 .tildes { margin: 2rem 0 0; color: var(--dim); }
 
@@ -141,6 +121,16 @@ html:not(.js) .vim, html:not(.js) #basic, html:not(.js) .hint, html:not(.js) #in
 .help dd { margin: 0; }
 kbd { font: inherit; color: var(--px); }
 
+/* Power off: the picture falls into a line, then a dot */
+.off { position: fixed; z-index: 2; inset: var(--edge) var(--edge) var(--chin); overflow: hidden; }
+.off::before, .off::after { content: ""; position: absolute; left: 0; right: 0; height: 50.5%; background: #050706; }
+.off::before { top: 0; transform-origin: top; } .off::after { bottom: 0; transform-origin: bottom; }
+.off i { position: absolute; z-index: 1; left: 0; right: 0; top: calc(50% - 2px); height: 4px; border-radius: 4px; background: #f2fff6; opacity: 0; }
+.off:not([hidden])::before, .off:not([hidden])::after { animation: shutter .24s cubic-bezier(.5, 0, .75, 0) both; }
+.off:not([hidden]) i { animation: beam .5s .2s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes shutter { from { transform: scaleY(0); } }
+@keyframes beam { 0% { opacity: 1; transform: none; } 70% { opacity: 1; transform: scaleX(.008); } 100% { opacity: 0; transform: scaleX(.004); } }
+
 /* --- The monitor around it --- */
 .case { position: fixed; z-index: 3; inset: var(--edge) var(--edge) var(--chin); border-radius: 26px; pointer-events: none; box-shadow: 0 0 0 9px var(--bevel), 0 0 0 100vmax var(--beige), inset 0 0 70px rgb(0 0 0 / .5); }
 :root:not([data-bg="light"]) .case { background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / .13) 2px 3px); }
@@ -164,11 +154,9 @@ kbd { font: inherit; color: var(--px); }
 @media (max-width: 960px), (max-height: 640px) and (min-width: 700px) {
   :root { --d: 2px; }
   main { max-width: 42rem; }
-  .catalog a, .catalog button { height: auto; padding: 3px 0; }
+  .catalog a, .catalog button { padding: 3px 0; }
   .volume { margin: 10px 0 7px; } .cmdline-echo { margin-top: 10px; } .ready { margin-top: 8px; }
   .hero { justify-content: space-between; }
-  .disks { gap: 1.1rem; }
-  .hand { font-size: clamp(.95rem, 2.6vw, 1.3rem); }
 }
 @media (max-width: 640px) {
   :root { --edge: 9px; --chin: 50px; }
@@ -181,9 +169,8 @@ kbd { font: inherit; color: var(--px); }
   .ready { display: none; }
   .pic { margin-top: 1.5rem; }
   .intro { margin-top: 1.75rem; }
-  .listing, .disks { padding-left: 0; }
+  .listing { padding-left: 0; }
   .listing > *::before { position: static; display: block; margin-bottom: .45em; }
-  .disks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statusline, #ex { padding-inline: 14px; }
   .chin { gap: .9rem; padding-inline: 14px; }
   .drive { font-size: 0; gap: 0; }
@@ -191,5 +178,5 @@ kbd { font: inherit; color: var(--px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
-  .real, .disk, #inverse { transition: none; }
+  .real, #inverse { transition: none; }
 }
