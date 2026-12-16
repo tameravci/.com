@@ -20,12 +20,23 @@ img {
   height: auto;
 }
 
-/* Center the profile image */
+/* --- Masthead: the index and the photo, as wide as the text --- */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(290px, 52%);
+  gap: 1.75em;
+  margin-bottom: 1.75em;
+}
+
+.masthead-side {
+  display: flex;
+  flex-direction: column;
+}
+
 .profile-image {
   display: block;
-  margin: 0 auto 1em auto;
-  height: 360px;
-  width: auto;
+  width: 100%;
+  height: auto;
 }
 
 #content {
@@ -140,9 +151,8 @@ a:visited {
 /* --- Social icons --- */
 .social {
   display: flex;
-  justify-content: center;
   gap: 1em;
-  margin-bottom: 1em;
+  padding-top: 1.1em;
 }
 
 .social a,
@@ -175,67 +185,104 @@ a:visited {
 
 /* --- Section index --- */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* without JavaScript; the index script eases its own scroll */
 }
 
 #content h3[id] {
-  scroll-margin-top: 1em;
+  scroll-margin-top: 32px;
 }
 
-/* The last sections cannot reach the top on tall screens, so mark the target */
-#content h3:target {
-  color: #bb86fc;
+#content h3[id]:focus {
+  outline: none; /* focus moves here after a jump; the color change marks it */
 }
 
-.light-mode #content h3:target {
-  color: #0000EE;
-}
-
-/* Phones and narrow windows: a centered row under the icons */
+/* The rows share the height of the photo */
 .toc {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4em 1em;
-  font-size: 0.85em;
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
 }
 
 .toc a,
 .toc a:visited {
-  color: #9a9a9a;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #2c2c2c;
+  color: #e0e0e0;
+  line-height: 1.2;
   text-decoration: none;
+  text-wrap: balance;
+  transition: color 0.2s ease-out, border-color 0.2s ease-out, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .toc a:hover,
 .toc a:focus-visible {
+  border-bottom-color: #bb86fc;
   color: #bb86fc;
+  padding-left: 0.4em;
+  text-decoration: none;
+}
+
+.toc a:focus-visible,
+.social a:focus-visible {
+  outline: 2px solid #bb86fc;
+  outline-offset: 2px;
 }
 
 .light-mode .toc a,
 .light-mode .toc a:visited {
-  color: #666;
+  border-bottom-color: #ddd;
+  color: #333;
   text-decoration: none;
 }
 
 .light-mode .toc a:hover,
 .light-mode .toc a:focus-visible {
+  border-bottom-color: #0000EE;
   color: #0000EE;
 }
 
-/* Wide screens: fixed to the left of the photo */
-@media (min-width: 960px) {
-  .toc {
-    position: fixed;
-    top: 4em;
-    right: calc(50% + 19.5em);
-    flex-direction: column;
-    gap: 0.7em;
-    text-align: right;
+.light-mode .toc a:focus-visible,
+.light-mode .social a:focus-visible {
+  outline-color: #0000EE;
+}
+
+/* Mark the heading after a jump, then fade back to the text color */
+@keyframes arrive {
+  from { color: #bb86fc; }
+}
+
+@keyframes arrive-light {
+  from { color: #0000EE; }
+}
+
+#content h3.arrived,
+#content h3:target {
+  animation: arrive 2.4s cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+.light-mode #content h3.arrived,
+.light-mode #content h3:target {
+  animation-name: arrive-light;
+}
+
+@media (max-width: 480px) {
+  .masthead {
+    grid-template-columns: minmax(0, 1fr) 50%;
+    gap: 1em;
+  }
+
+  .toc a {
+    font-size: 0.85em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .toc a {
+    transition: none;
   }
 }
