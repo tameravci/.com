@@ -2,7 +2,7 @@
 
 > Founder of Hunter Technologies and former AWS software engineer based in Seattle, WA. Builds commercial software applications and occasionally takes on high-impact consulting projects.
 
-Tamer Avci is a software engineer and founder based in Seattle, Washington. He runs his own company, Hunter Technologies, where he builds commercial software applications, and occasionally takes on short, high-impact consulting projects with startups solving difficult technical problems. He is well versed in LLM-based coding assistants, CLIs, and IDEs, and uses agentic coding to amplify his impact so he can focus on solving the right problem, aligning people, and mentoring junior engineers.
+Tamer Avci is a software engineer and founder based in Seattle, Washington. He runs his own company, Hunter Technologies, where he builds commercial software applications, and occasionally takes on short, high-impact consulting projects with startups solving difficult technical problems. He is well versed in agentic coding.
 
 He was previously a Software Engineer at Amazon Web Services (AWS), focused on payments and security across web-based distributed and embedded systems. He designed and built services that scaled cleanly and predictably and stayed extensible and maintainable for other engineers, and worked closely with product and business teams to turn vague requirements into clear technical solutions.
 
