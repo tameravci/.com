@@ -16,10 +16,9 @@ cv:
         start_date: 2025-08
         end_date: present
         highlights:
-          - 'Built [Echoes](https://callechoes.com), a live voice translation service that calls phones in 53 countries and supports 58 answer languages. Sole engineer for the real-time audio pipeline (WebRTC, WebSockets, Twilio)'
-          - Chose the speech models through side-by-side field tests and logged the delay of each call. In the first end-to-end run, short replies played 1.3 to 2.9 s after the speaker stopped
+          - 'Built [Echoes](https://callechoes.com), a live voice translation service that calls real phone numbers in 53 countries. Designed the real-time audio pipeline (WebRTC, WebSockets, Twilio), which mixes the speaker''s own voice under the translation like a press conference, and chose its speech models through side-by-side field tests'
           - 'Built [Postlane](https://usepostlane.com), an MCP server that lets AI agents print and mail real letters, with human payment approval and safe retries that prevent duplicate mail'
-          - Run each product in production with automated tests, monitoring, and fraud limits. Consult for startups
+          - Consult for startups on agentic coding best practices and LLM integration
       - company: '[Header](https://joinheader.com)'
         position: Co-Founder
         location: Seattle, WA
@@ -35,10 +34,9 @@ cv:
         start_date: 2019-01
         end_date: 2025-02
         highlights:
-          - Lead engineer on Amazon One Payments - biometric based contactless payment/wallet solution. Designed and implemented critical path on- and off-card software for payments
+          - Lead engineer on Amazon One Payments - biometric based contactless payment/wallet solution. Designed and implemented critical path on- and off-card software for payments, and Android services using Bluetooth LE
           - Experienced in developing, testing, and certifying secure applets for JavaCard OS using standards like EMVCo, GlobalPlatform 2.x, Mifare and communication protocols ISO7816 and ISO14443
           - Engineered a distributed and scalable OTA solution for SE provisioning and applet deployments. Managed card contents securely using multiple security domains and secure channels (e.g. SCP03)
-          - Developed Android services using Bluetooth Low Energy (BLE) libraries
       - company: Physical Stores ([Go](https://web.archive.org/web/20180218193942/https://www.amazon.com/b?node=16008589011), Fresh, Books) -- Amazon.com, Inc.
         position: Software Engineer (L4-L5)
         location: Seattle, WA
@@ -93,8 +91,8 @@ design:
   use_icons_for_connections: true
   margins:
     page:
-      top: 1.3 cm
-      bottom: 1.3 cm
+      top: 1.4 cm
+      bottom: 1.4 cm
       left: 1.6 cm
       right: 1.6 cm
     section_title:
@@ -102,7 +100,7 @@ design:
       bottom: 0.16 cm
     entry_area:
       left_and_right: 0.2 cm
-      vertical_between: 0.14 cm
+      vertical_between: 0.16 cm
       date_and_location_width: 4.5 cm
     highlights_area:
       top: 0.06 cm
