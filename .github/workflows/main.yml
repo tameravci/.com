@@ -22,6 +22,7 @@ jobs:
 
     - name: Sync files to S3
       run: |
+        rm -rf .git .github  # keep the repository files and the deploy token off the public site
         aws s3 sync ./ s3://tameravci.com --delete
 
     - name: Invalidate CloudFront cache
