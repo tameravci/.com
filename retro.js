@@ -77,7 +77,7 @@
 
   /* ---------- colors ---------- */
   const inverse = $('#inverse');
-  function setBg(v) { root.dataset.bg = v; store('beta-bg', v); inverse.setAttribute('aria-pressed', v === 'light'); }
+  function setBg(v) { root.dataset.bg = v; store('retro-bg', v); inverse.setAttribute('aria-pressed', v === 'light'); }
   setBg(root.dataset.bg || 'dark');
   inverse.addEventListener('click', () => setBg(root.dataset.bg === 'light' ? 'dark' : 'light'));
 
@@ -135,7 +135,7 @@
     at(520, () => show(volume));
     catalog.forEach((e, i) => at(560 + i * 32, () => show(e)));
     at(960, end);
-    try { sessionStorage.setItem('beta-booted', '1'); } catch (e) {}
+    try { sessionStorage.setItem('retro-booted', '1'); } catch (e) {}
   }
   if (root.classList.contains('booting')) boot();
 
@@ -170,12 +170,12 @@
     else say(`/${pattern}`.padEnd(24) + `[${hit + 1}/${hits.length}]`);
   }
 
-  /* ---------- power off: back to the normal site ---------- */
+  /* ---------- power off: open the normal version ---------- */
   const off = $('#off');
   function powerOff() {
-    if (reduced.matches) { location.href = '/'; return; }
+    if (reduced.matches) { location.href = '/classic/'; return; }
     stop(); off.hidden = false; led.classList.remove('on');
-    setTimeout(() => { location.href = '/'; }, 720);
+    setTimeout(() => { location.href = '/classic/'; }, 720);
   }
   addEventListener('pageshow', () => { off.hidden = true; }); // the browser's Back button can restore this page
 
@@ -225,7 +225,7 @@
     if (is('colorscheme', 4)) {
       if (!rest) return say(root.dataset.colors || 'green');
       if (!schemes.includes(rest)) return say(`E185: Cannot find color scheme '${rest}'`, true);
-      root.dataset.colors = rest; store('beta-colors', rest); setBg('dark'); return;
+      root.dataset.colors = rest; store('retro-colors', rest); setBg('dark'); return;
     }
     if (is('set', 2)) {
       const m = rest.match(/^(?:bg|background)=(\w+)$/);

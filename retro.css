@@ -87,7 +87,7 @@ h2:focus { outline: none; }
 
 /* Poster cards from the classroom wall */
 :root[data-bg="light"] h2 b { color: #17161d; background: var(--card); box-shadow: 0 0 0 calc(2 * var(--d)) var(--card); }
-#about { --card: #5b9bd5; } #working-on { --card: #f5c91f; } #writing { --card: #7fc241; } #aws { --card: #f08a24; } #contact { --card: #c98bd9; }
+#about { --card: #5b9bd5; } #working-on { --card: #f5c91f; } #writing { --card: #7fc241; } #aws-experience { --card: #f08a24; } #contact { --card: #c98bd9; }
 
 /* --- The live prompt --- */
 .hint { margin: 0 0 1.25rem; color: var(--dim); }
