@@ -11,7 +11,7 @@
   });
   const lines = files.flatMap(f => f.lines);
   const catalog = [...document.querySelectorAll('.catalog > *')];
-  const textFiles = new Map(catalog.filter(a => a.target === '_blank').map(a => [a.lastChild.textContent.trim().toUpperCase(), a.href]));
+  const textFiles = new Map(catalog.filter(a => a.tagName === 'A' && !a.getAttribute('href').startsWith('#')).map(a => [a.lastChild.textContent.trim().toUpperCase(), { href: a.href, external: a.target === '_blank' }]));
   const findFile = name => files.find(f => f.name === name.trim().toUpperCase() || f.el.id === name.trim().toLowerCase());
 
   /* ---------- scrolling ---------- */
@@ -217,7 +217,7 @@
       if (!rest) return openFile(current);
       if (rest === '.') return openFile(files[0]);
       const f = findFile(rest); if (f) return openFile(f);
-      const url = textFiles.get(rest.toUpperCase()); if (url) { window.open(url, '_blank', 'noopener'); return; }
+      const tf = textFiles.get(rest.toUpperCase()); if (tf) { if (tf.external) window.open(tf.href, '_blank', 'noopener'); else location.href = tf.href; return; }
       return say(`"${rest}" [New]`);
     }
     if (is('Explore', 2) || word === 'ls') return openFile(files[0]);
@@ -315,7 +315,7 @@
       if (!name) { if (verb === 'RUN') return openFile(current); return print('?SYNTAX ERROR'); }
       if (!f && !binary && !textFiles.has(name)) return print('FILE NOT FOUND');
       if (binary && verb[0] === 'B') { setPic(true); return glide(innerWidth <= 640 ? topOf(pic) : 0); }
-      if (textFiles.has(name) && verb === 'EXEC') { window.open(textFiles.get(name), '_blank', 'noopener'); return; }
+      if (textFiles.has(name) && verb === 'EXEC') { const tf = textFiles.get(name); if (tf.external) window.open(tf.href, '_blank', 'noopener'); else location.href = tf.href; return; }
       if (f && (verb === 'RUN' || verb === 'LOAD')) return openFile(f);
       return print('FILE TYPE MISMATCH');
     }

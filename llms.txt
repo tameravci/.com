@@ -18,7 +18,7 @@ He has a niche specialty in JavaCard applets and smart-card standards (GlobalPla
 - [Amazon Books](https://en.wikipedia.org/wiki/Amazon_Books): Amazon's physical retail bookstore
 
 ## Links
-- [Blog](https://blog.tameravci.com): Infrequent writing on assorted topics
+- [Blog](https://tameravci.com/blog/): Infrequent writing on assorted topics (RSS: https://tameravci.com/blog/rss.xml)
 - [Twitter / X](https://twitter.com/tamerica_94): Frequent rambling about all sorts of random stuff
 - [GitHub](https://github.com/tameravci): Code and projects
 - [LinkedIn](https://www.linkedin.com/in/tameravci): Professional profile

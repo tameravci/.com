@@ -13,6 +13,16 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Build static site
+      run: |
+        pip install --quiet markdown-it-py pyyaml
+        python3 scripts/build.py
+
     - name: Set up AWS credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
@@ -22,8 +32,7 @@ jobs:
 
     - name: Sync files to S3
       run: |
-        rm -rf .git .github  # keep the repository files and the deploy token off the public site
-        aws s3 sync ./ s3://tameravci.com --delete
+        aws s3 sync ./dist/ s3://tameravci.com --delete
 
     - name: Invalidate CloudFront cache
       run: |
