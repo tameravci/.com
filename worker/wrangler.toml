@@ -7,6 +7,11 @@ routes = [
   { pattern = "blog.tameravci.com/*", zone_name = "tameravci.com" }
 ]
 
+[vars]
+GITHUB_OWNER = "tameravci"
+GITHUB_REPO = ".com"
+GITHUB_BRANCH = "master"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "tameravci-blog"

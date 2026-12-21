@@ -691,6 +691,9 @@ def main() -> None:
     blog_dir.mkdir(parents=True, exist_ok=True)
     (blog_dir / "index.html").write_text(render_index_html(listed_posts), encoding="utf-8")
     (blog_dir / "rss.xml").write_text(render_rss(listed_posts), encoding="utf-8")
+    admin_src = REPO_ROOT / "admin"
+    if admin_src.is_dir():
+        shutil.copytree(admin_src, blog_dir / "admin")
     (DIST_DIR / "sitemap.xml").write_text(render_sitemap(all_posts), encoding="utf-8")
     (DIST_DIR / "llms.txt").write_text(render_llms_txt(listed_posts), encoding="utf-8")
 

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>/blog/admin — Tamer Avcı</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/blog.css?v=2">
+  <link rel="stylesheet" href="/blog/admin/admin.css?v=1">
+</head>
+<body>
+  <div class="theme-switcher" onclick="toggleTheme()" role="button" tabindex="0" aria-label="Toggle light and dark theme">🌙</div>
+
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <a class="nav-home" href="/blog/admin/">/blog/admin</a>
+        <span id="admin-email" class="admin-email"></span>
+      </div>
+      <nav class="admin-tabs" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-tab="editor">Editor</button>
+        <button type="button" class="tab-btn" data-tab="subscribers">Subscribers <span id="sub-count" class="badge"></span></button>
+        <button type="button" class="tab-btn" data-tab="comments">Comments <span id="comment-count" class="badge"></span></button>
+        <a class="tab-link" href="/blog/" target="_blank" rel="noopener">View blog &nearr;</a>
+      </nav>
+    </header>
+
+    <div id="auth-banner" class="admin-banner err" hidden></div>
+
+    <!-- EDITOR TAB -->
+    <section id="tab-editor" class="tab-panel">
+      <div class="editor-grid">
+        <aside class="sidebar">
+          <button type="button" id="btn-new" class="btn-primary full-width">+ New post</button>
+
+          <div class="sidebar-group">
+            <h3 class="sidebar-heading">Drafts</h3>
+            <ul id="draft-list" class="sidebar-list"><li class="muted-item">Loading...</li></ul>
+          </div>
+
+          <div class="sidebar-group">
+            <h3 class="sidebar-heading">Published</h3>
+            <input type="search" id="pub-filter" class="sidebar-search" placeholder="Filter posts..." aria-label="Filter published posts">
+            <ul id="pub-list" class="sidebar-list"><li class="muted-item">Loading...</li></ul>
+          </div>
+        </aside>
+
+        <main class="workspace">
+          <div class="meta-grid">
+            <label class="field-full">
+              <span>Title</span>
+              <input type="text" id="post-title" placeholder="Post title">
+            </label>
+            <label>
+              <span>Slug</span>
+              <input type="text" id="post-slug" placeholder="my-post-slug">
+            </label>
+            <label>
+              <span>Date</span>
+              <input type="date" id="post-date">
+            </label>
+            <label>
+              <span>Tags (comma-separated)</span>
+              <input type="text" id="post-tags" placeholder="engineering, life">
+            </label>
+            <label>
+              <span>Description (optional)</span>
+              <input type="text" id="post-desc" placeholder="Auto-generated if left blank">
+            </label>
+          </div>
+
+          <div class="editor-toolbar">
+            <div class="view-modes" role="group" aria-label="Editor view mode">
+              <button type="button" class="mode-btn active" data-mode="split">Split</button>
+              <button type="button" class="mode-btn" data-mode="write">Write</button>
+              <button type="button" class="mode-btn" data-mode="preview">Preview</button>
+            </div>
+            <div class="toolbar-right">
+              <span id="post-badge" class="status-pill">New draft</span>
+              <button type="button" id="btn-upload" class="btn-secondary">+ Image</button>
+              <input type="file" id="file-input" accept="image/*" hidden multiple>
+            </div>
+          </div>
+
+          <div id="panes" class="editor-panes mode-split">
+            <textarea id="post-body" placeholder="Write in Markdown... Paste or drag-and-drop images right here."></textarea>
+            <div id="post-preview" class="preview-pane prose"></div>
+          </div>
+
+          <div class="action-bar">
+            <div class="action-left">
+              <button type="button" id="btn-save-draft" class="btn-secondary">Save Draft</button>
+              <button type="button" id="btn-publish" class="btn-primary">Publish</button>
+              <button type="button" id="btn-unpublish" class="btn-secondary" hidden>Unpublish</button>
+              <button type="button" id="btn-delete-draft" class="btn-danger" hidden>Delete Draft</button>
+            </div>
+            <div id="editor-status" class="form-status" role="status" aria-live="polite"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- SUBSCRIBERS TAB -->
+    <section id="tab-subscribers" class="tab-panel" hidden>
+      <div class="panel-header">
+        <h2>Subscribers</h2>
+        <div class="panel-actions">
+          <button type="button" id="btn-export-csv" class="btn-secondary">Export CSV</button>
+          <button type="button" id="btn-refresh-subs" class="btn-secondary">Refresh</button>
+        </div>
+      </div>
+      <div id="subs-status" class="form-status"></div>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Email</th><th>Subscribed</th><th></th></tr>
+        </thead>
+        <tbody id="subs-tbody"><tr><td colspan="3" class="muted-item">Loading...</td></tr></tbody>
+      </table>
+    </section>
+
+    <!-- COMMENTS TAB -->
+    <section id="tab-comments" class="tab-panel" hidden>
+      <div class="panel-header">
+        <h2>Comments</h2>
+        <div class="panel-actions">
+          <button type="button" id="btn-refresh-comments" class="btn-secondary">Refresh</button>
+        </div>
+      </div>
+      <div id="comments-status" class="form-status"></div>
+      <table class="admin-table">
+        <thead>
+          <tr><th>Post</th><th>Author</th><th>Comment</th><th>Date</th><th></th></tr>
+        </thead>
+        <tbody id="comments-tbody"><tr><td colspan="5" class="muted-item">Loading...</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="/blog/admin/admin.js?v=1"></script>
+</body>
+</html>
