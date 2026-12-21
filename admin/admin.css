@@ -222,6 +222,29 @@
   color: #0000EE;
 }
 
+.sidebar-list button.post-row-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  white-space: normal;
+}
+
+.post-row-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-row-date {
+  font-size: 0.85em;
+  color: #8a8a8a;
+  font-variant-numeric: tabular-nums;
+}
+
+.light-mode .post-row-date {
+  color: #666;
+}
+
 .muted-item {
   font-size: 0.82em;
   color: #8a8a8a;

@@ -377,18 +377,110 @@ function parseMarkdownPost(raw, fallbackSlug) {
   };
 }
 
-async function listPublishedSlugs(env) {
+async function listPublishedPosts(env) {
+  const owner = env.GITHUB_OWNER || "tameravci";
+  const repo = env.GITHUB_REPO || ".com";
   const branch = env.GITHUB_BRANCH || "master";
-  const ref = await ghFetch(env, `/git/ref/heads/${branch}`);
-  const tree = await ghFetch(env, `/git/trees/${ref.object.sha}?recursive=1`);
-  const slugs = [];
-  for (const item of tree.tree || []) {
-    if (item.type === "blob" && item.path.startsWith("content/blog/") && item.path.endsWith("/index.md")) {
-      const slug = item.path.slice("content/blog/".length, -"/index.md".length);
-      slugs.push(slug);
+
+  // Single GraphQL call fetches frontmatter for all posts under content/blog (including 1-level nested)
+  try {
+    if (!env.GITHUB_TOKEN) {
+      throw new Error("GITHUB_TOKEN secret is not configured on this Worker.");
     }
+    const query = `
+      query($owner: String!, $repo: String!, $expr: String!) {
+        repository(owner: $owner, name: $repo) {
+          object(expression: $expr) {
+            ... on Tree {
+              entries {
+                name
+                type
+                object {
+                  ... on Tree {
+                    entries {
+                      name
+                      type
+                      object {
+                        ... on Blob { text }
+                        ... on Tree {
+                          entries {
+                            name
+                            type
+                            object {
+                              ... on Blob { text }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    `;
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
+        "Content-Type": "application/json",
+        "User-Agent": "tameravci-blog-admin/1.0",
+      },
+      body: JSON.stringify({
+        query,
+        variables: { owner, repo, expr: `${branch}:content/blog` },
+      }),
+    });
+    const gql = await res.json();
+    if (!res.ok || gql.errors) {
+      throw new Error(gql.errors?.[0]?.message || `GitHub GraphQL error (${res.status})`);
+    }
+    const entries = gql.data?.repository?.object?.entries || [];
+    const posts = [];
+    for (const dir of entries) {
+      if (dir.type !== "tree") continue;
+      for (const child of dir.object?.entries || []) {
+        if (child.type === "blob" && child.name === "index.md" && typeof child.object?.text === "string") {
+          const parsed = parseMarkdownPost(child.object.text, dir.name);
+          posts.push({
+            slug: dir.name,
+            title: parsed.title || dir.name,
+            date: parsed.date || "",
+            draft: Boolean(parsed.draft),
+          });
+        } else if (child.type === "tree") {
+          for (const sub of child.object?.entries || []) {
+            if (sub.type === "blob" && sub.name === "index.md" && typeof sub.object?.text === "string") {
+              const nestedSlug = `${dir.name}/${child.name}`;
+              const parsed = parseMarkdownPost(sub.object.text, nestedSlug);
+              posts.push({
+                slug: nestedSlug,
+                title: parsed.title || nestedSlug,
+                date: parsed.date || "",
+                draft: Boolean(parsed.draft),
+              });
+            }
+          }
+        }
+      }
+    }
+    posts.sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.slug.localeCompare(b.slug));
+    return posts;
+  } catch (gqlErr) {
+    // Fallback to REST git tree if GraphQL fails
+    const ref = await ghFetch(env, `/git/ref/heads/${branch}`);
+    const tree = await ghFetch(env, `/git/trees/${ref.object.sha}?recursive=1`);
+    const posts = [];
+    for (const item of tree.tree || []) {
+      if (item.type === "blob" && item.path.startsWith("content/blog/") && item.path.endsWith("/index.md")) {
+        const slug = item.path.slice("content/blog/".length, -"/index.md".length);
+        posts.push({ slug, title: slug, date: "", draft: false });
+      }
+    }
+    return posts.sort((a, b) => a.slug.localeCompare(b.slug));
   }
-  return slugs.sort();
 }
 
 async function atomicGitHubCommit(env, files, message) {
@@ -461,7 +553,7 @@ async function handleAdmin(request, env, url) {
     let published = [];
     let githubError = null;
     try {
-      published = await listPublishedSlugs(env);
+      published = await listPublishedPosts(env);
     } catch (err) {
       githubError = err.message;
     }

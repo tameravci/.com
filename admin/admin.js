@@ -311,18 +311,37 @@
     const q = ($('pub-filter').value || '').trim().toLowerCase();
     const pubUl = $('pub-list');
     pubUl.innerHTML = '';
-    const filtered = state.published.filter(s => !q || s.toLowerCase().includes(q));
+    const filtered = state.published.filter(item => {
+      if (!q) return true;
+      return (
+        (item.title || '').toLowerCase().includes(q) ||
+        (item.slug || '').toLowerCase().includes(q) ||
+        (item.date || '').includes(q)
+      );
+    });
     if (!filtered.length) {
       pubUl.innerHTML = '<li class="muted-item">No matching posts</li>';
     } else {
-      filtered.forEach(slug => {
+      filtered.forEach(item => {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = slug;
-        btn.title = slug;
-        if (state.source === 'published' && slug === activeSlug) btn.classList.add('active');
-        btn.addEventListener('click', () => openPost(slug, 'published'));
+        btn.className = 'post-row-btn';
+        btn.title = `${item.title} (${item.slug})`;
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'post-row-title';
+        titleSpan.textContent = item.title || item.slug;
+
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'post-row-date';
+        metaSpan.textContent = (item.date || '') + (item.draft ? ' · hidden' : '');
+
+        btn.appendChild(titleSpan);
+        if (metaSpan.textContent) btn.appendChild(metaSpan);
+
+        if (state.source === 'published' && item.slug === activeSlug) btn.classList.add('active');
+        btn.addEventListener('click', () => openPost(item.slug, 'published'));
         li.appendChild(btn);
         pubUl.appendChild(li);
       });
@@ -332,7 +351,10 @@
   async function loadPostsList() {
     const data = await api('/api/admin/posts');
     state.drafts = data.drafts || [];
-    state.published = (data.published || []).slice().reverse();
+    state.published = (data.published || []).map(p =>
+      typeof p === 'string' ? { slug: p, title: p, date: '', draft: false } : p
+    );
+    state.published.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.slug.localeCompare(b.slug));
     if (data.githubError) {
       showAuthBanner('GitHub connection note: ' + data.githubError);
     }
