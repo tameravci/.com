@@ -134,13 +134,37 @@ async function handlePostComment(request, env) {
   return json({ ok: true, comment: inserted }, 201, request);
 }
 
+function handleLegacyBlogRedirect(url) {
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+
+  if (path === "/" || path === "/entries" || path === "/bookmarks" || path.startsWith("/bookmarks/")) {
+    return Response.redirect("https://tameravci.com/blog/", 301);
+  }
+  if (path === "/2025-investment-theory") {
+    return Response.redirect("https://tameravci.com/blog/investing-in-2025/", 301);
+  }
+  if (path.startsWith("/entries/")) {
+    const slug = path.slice("/entries/".length).replace(/^\/+|\/+$/g, "");
+    const target = slug ? `https://tameravci.com/blog/${slug}/` : "https://tameravci.com/blog/";
+    return Response.redirect(target, 301);
+  }
+
+  const slug = path.replace(/^\/+|\/+$/g, "");
+  return Response.redirect(`https://tameravci.com/blog/${slug}/`, 301);
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.hostname === "blog.tameravci.com") {
+      return handleLegacyBlogRedirect(url);
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(request) });
     }
 
-    const url = new URL(request.url);
     try {
       if (url.pathname === "/api/subscribe" && request.method === "POST") {
         return await handleSubscribe(request, env);

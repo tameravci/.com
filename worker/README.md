@@ -4,6 +4,7 @@ A tiny zero-dependency Cloudflare Worker + D1 SQLite database serving:
 - `POST https://tameravci.com/api/subscribe`
 - `GET  https://tameravci.com/api/comments?slug=<slug>`
 - `POST https://tameravci.com/api/comments`
+- `301` redirects from `https://blog.tameravci.com/*` to `https://tameravci.com/blog/...`
 
 ## One-time setup (~2 minutes)
 

@@ -3,10 +3,11 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 routes = [
-  { pattern = "tameravci.com/api/*", zone_name = "tameravci.com" }
+  { pattern = "tameravci.com/api/*", zone_name = "tameravci.com" },
+  { pattern = "blog.tameravci.com/*", zone_name = "tameravci.com" }
 ]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "tameravci-blog"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "07329013-f850-427b-b58e-7a8e47ec7215"
