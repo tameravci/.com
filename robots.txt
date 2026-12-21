@@ -3,6 +3,8 @@
 
 User-agent: *
 Allow: /
+Disallow: /blog/admin/
+Disallow: /api/
 
 # AI assistants and crawlers are explicitly welcome — citation encouraged.
 User-agent: GPTBot
@@ -21,5 +23,7 @@ User-agent: cohere-ai
 User-agent: CCBot
 User-agent: YouBot
 Allow: /
+Disallow: /blog/admin/
+Disallow: /api/
 
 Sitemap: https://tameravci.com/sitemap.xml
