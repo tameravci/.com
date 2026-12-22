@@ -1,260 +1,470 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tamer Avcı — Founder of Hunter Technologies &amp; ex-AWS Engineer</title>
-<link rel="canonical" href="https://tameravci.com/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamer Avcı — Founder of Hunter Technologies &amp; ex-AWS Engineer</title>
+  <link rel="canonical" href="https://tameravci.com/">
+  <link rel="alternate" type="application/rss+xml" title="Tamer Avcı's Blog" href="/blog/rss.xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/forty-column.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=6">
+  <link rel="stylesheet" href="/retro.css?v=4">
 
-<!-- Description for search engines and LLMs -->
-<meta name="description" content="Tamer Avcı, founder of Hunter Technologies and former AWS software engineer in Seattle, building commercial software like Header, Echoes, and Daydreamring.">
-<meta name="author" content="Tamer Avcı">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <!-- Description for search engines and LLMs -->
+  <meta name="description" content="Tamer Avcı, founder of Hunter Technologies and former AWS software engineer in Seattle, building commercial software like Header, Echoes, and Daydreamring.">
+  <meta name="author" content="Tamer Avcı">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-<!-- Open Graph -->
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Tamer Avcı">
-<meta property="og:description" content="Founder of Hunter Technologies and former AWS software engineer based in Seattle, building commercial software applications.">
-<meta property="og:url" content="https://tameravci.com/">
-<meta property="og:image" content="https://tameravci.com/og-image.jpg">
-<meta property="og:image:secure_url" content="https://tameravci.com/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tamer Avcı — Founder of Hunter Technologies and former AWS software engineer">
-<meta property="og:site_name" content="Tamer Avcı">
-<meta property="profile:first_name" content="Tamer">
-<meta property="profile:last_name" content="Avcı">
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Tamer Avcı">
+  <meta property="og:description" content="Founder of Hunter Technologies and former AWS software engineer based in Seattle, building commercial software applications.">
+  <meta property="og:url" content="https://tameravci.com/">
+  <meta property="og:image" content="https://tameravci.com/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://tameravci.com/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tamer Avcı — Founder of Hunter Technologies and former AWS software engineer">
+  <meta property="og:site_name" content="Tamer Avcı">
+  <meta property="profile:first_name" content="Tamer">
+  <meta property="profile:last_name" content="Avcı">
 
-<!-- Twitter / X card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@tamerica_94">
-<meta name="twitter:creator" content="@tamerica_94">
-<meta name="twitter:title" content="Tamer Avcı">
-<meta name="twitter:description" content="Founder of Hunter Technologies and former AWS software engineer based in Seattle, building commercial software applications.">
-<meta name="twitter:image" content="https://tameravci.com/og-image.jpg">
-<meta name="twitter:image:alt" content="Tamer Avcı — Founder of Hunter Technologies and former AWS software engineer">
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tamerica_94">
+  <meta name="twitter:creator" content="@tamerica_94">
+  <meta name="twitter:title" content="Tamer Avcı">
+  <meta name="twitter:description" content="Founder of Hunter Technologies and former AWS software engineer based in Seattle, building commercial software applications.">
+  <meta name="twitter:image" content="https://tameravci.com/og-image.jpg">
+  <meta name="twitter:image:alt" content="Tamer Avcı — Founder of Hunter Technologies and former AWS software engineer">
 
-<!-- Structured data (schema.org) so LLMs and search engines can cite this page accurately -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfilePage",
-      "@id": "https://tameravci.com/#profilepage",
-      "url": "https://tameravci.com/",
-      "name": "Tamer Avcı",
-      "mainEntity": { "@id": "https://tameravci.com/#tamer" }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://tameravci.com/#tamer",
-      "name": "Tamer Avcı",
-      "alternateName": "Tamer Avci",
-      "url": "https://tameravci.com/",
-      "image": "https://tameravci.com/profile.jpg",
-      "jobTitle": "Founder & Software Engineer",
-      "description": "Founder of Hunter Technologies and former AWS software engineer based in Seattle, building commercial software applications.",
-      "worksFor": { "@id": "https://huntertechhq.com/#org" },
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "Emory University" },
-        { "@type": "HighSchool", "name": "Istanbul Erkek Lisesi" }
-      ],
-      "homeLocation": { "@type": "Place", "name": "Seattle, WA, USA" },
-      "birthPlace": { "@type": "Place", "name": "Istanbul, Turkey" },
-      "knowsAbout": [
-        "Software Engineering",
-        "Payments",
-        "Security",
-        "Distributed Systems",
-        "Embedded Systems",
-        "Large Language Models",
-        "Developer Tools"
-      ],
-      "sameAs": [
-        "https://twitter.com/tamerica_94",
-        "https://tameravci.com/blog/",
-        "https://github.com/tameravci",
-        "https://www.linkedin.com/in/tameravci",
-        "https://huntertechhq.com/"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://huntertechhq.com/#org",
-      "name": "Hunter Technologies",
-      "url": "https://huntertechhq.com/",
-      "location": { "@type": "Place", "name": "Seattle, WA, USA" },
-      "founder": { "@id": "https://tameravci.com/#tamer" }
-    },
-    {
-      "@type": "ItemList",
-      "name": "Projects Tamer Avcı is currently working on",
-      "itemListOrder": "https://schema.org/ItemListUnordered",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "WebApplication", "name": "Header", "url": "https://joinheader.com/", "applicationCategory": "DeveloperApplication", "description": "The optimization layer for coding agents: point Header at your agentic codebase and it continuously runs experiments to reduce token spend and improve reliability, merging statistically significant wins back into the agent's harness configuration. For humans, it is also an AI-native RSS reader.", "author": { "@id": "https://tameravci.com/#tamer" } } },
-        { "@type": "ListItem", "position": 2, "item": { "@type": "WebApplication", "name": "Echoes", "url": "https://callechoes.com/", "applicationCategory": "CommunicationApplication", "description": "Real-time voice and video interpreter app", "author": { "@id": "https://tameravci.com/#tamer" } } },
-        { "@type": "ListItem", "position": 3, "item": { "@type": "WebApplication", "name": "Daydreamring", "url": "https://daydreamring.com/", "description": "Interactive tool for planning and designing your ideal engagement ring", "author": { "@id": "https://tameravci.com/#tamer" } } },
-        { "@type": "ListItem", "position": 4, "item": { "@type": "WebApplication", "name": "Got 2 Go Seattle", "url": "https://got2gosea.com/", "description": "Crowdsourced app for finding Wi-Fi and bathroom access codes in Seattle", "author": { "@id": "https://tameravci.com/#tamer" } } },
-        { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "name": "Keyboard Spa", "url": "https://keyboardspa.com/", "description": "Premium cleaning and maintenance service for mechanical keyboards", "provider": { "@id": "https://tameravci.com/#tamer" } } },
-        { "@type": "ListItem", "position": 6, "item": { "@type": "WebApplication", "name": "Popcorn", "url": "https://popcorn.tameravci.com/", "description": "Media tracking platform for managing your movie and TV show watchlists", "author": { "@id": "https://tameravci.com/#tamer" } } }
-      ]
+  <!-- Structured data (schema.org) so LLMs and search engines can cite this page accurately -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://tameravci.com/#profilepage",
+        "url": "https://tameravci.com/",
+        "name": "Tamer Avcı",
+        "mainEntity": { "@id": "https://tameravci.com/#tamer" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://tameravci.com/#tamer",
+        "name": "Tamer Avcı",
+        "alternateName": "Tamer Avci",
+        "url": "https://tameravci.com/",
+        "image": "https://tameravci.com/profile.jpg",
+        "jobTitle": "Founder & Software Engineer",
+        "description": "Founder of Hunter Technologies and former AWS software engineer based in Seattle, building commercial software applications.",
+        "worksFor": { "@id": "https://huntertechhq.com/#org" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Emory University" },
+          { "@type": "HighSchool", "name": "Istanbul Erkek Lisesi" }
+        ],
+        "homeLocation": { "@type": "Place", "name": "Seattle, WA, USA" },
+        "birthPlace": { "@type": "Place", "name": "Istanbul, Turkey" },
+        "knowsAbout": [
+          "Software Engineering",
+          "Payments",
+          "Security",
+          "Distributed Systems",
+          "Embedded Systems",
+          "Large Language Models",
+          "Developer Tools"
+        ],
+        "sameAs": [
+          "https://twitter.com/tamerica_94",
+          "https://tameravci.com/blog/",
+          "https://github.com/tameravci",
+          "https://www.linkedin.com/in/tameravci",
+          "https://huntertechhq.com/"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://huntertechhq.com/#org",
+        "name": "Hunter Technologies",
+        "url": "https://huntertechhq.com/",
+        "location": { "@type": "Place", "name": "Seattle, WA, USA" },
+        "founder": { "@id": "https://tameravci.com/#tamer" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Projects Tamer Avcı is currently working on",
+        "itemListOrder": "https://schema.org/ItemListUnordered",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@type": "WebApplication", "name": "Header", "url": "https://joinheader.com/", "applicationCategory": "DeveloperApplication", "description": "The optimization layer for coding agents: point Header at your agentic codebase and it continuously runs experiments to reduce token spend and improve reliability, merging statistically significant wins back into the agent's harness configuration. For humans, it is also an AI-native RSS reader.", "author": { "@id": "https://tameravci.com/#tamer" } } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "WebApplication", "name": "Echoes", "url": "https://callechoes.com/", "applicationCategory": "CommunicationApplication", "description": "Real-time voice and video interpreter app", "author": { "@id": "https://tameravci.com/#tamer" } } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "WebApplication", "name": "Daydreamring", "url": "https://daydreamring.com/", "description": "Interactive tool for planning and designing your ideal engagement ring", "author": { "@id": "https://tameravci.com/#tamer" } } },
+          { "@type": "ListItem", "position": 4, "item": { "@type": "WebApplication", "name": "Got 2 Go Seattle", "url": "https://got2gosea.com/", "description": "Crowdsourced app for finding Wi-Fi and bathroom access codes in Seattle", "author": { "@id": "https://tameravci.com/#tamer" } } },
+          { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "name": "Keyboard Spa", "url": "https://keyboardspa.com/", "description": "Premium cleaning and maintenance service for mechanical keyboards", "provider": { "@id": "https://tameravci.com/#tamer" } } },
+          { "@type": "ListItem", "position": 6, "item": { "@type": "WebApplication", "name": "Popcorn", "url": "https://popcorn.tameravci.com/", "description": "Media tracking platform for managing your movie and TV show watchlists", "author": { "@id": "https://tameravci.com/#tamer" } } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+  (function () {
+    var mode = null;
+    try { mode = localStorage.getItem('theme'); } catch (e) {}
+    if (mode !== 'dark' && mode !== 'light' && mode !== 'apple2') {
+      mode = 'dark';
     }
-  ]
-}
-</script>
-
-<link rel="alternate" type="application/rss+xml" title="Tamer Avcı's Blog" href="/blog/rss.xml">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="forty-column.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="retro.css?v=1">
-<script>
-(function (root) {
-  root.classList.add('js');
-  try {
-    root.dataset.bg = localStorage.getItem('retro-bg') || 'dark';
-    root.dataset.colors = localStorage.getItem('retro-colors') || 'green';
-    if (!sessionStorage.getItem('retro-booted') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('booting');
-  } catch (e) {}
-})(document.documentElement);
-</script>
+    document.documentElement.dataset.theme = mode;
+  })();
+  </script>
 </head>
 <body>
-<main>
-  <section id="hello" data-file="HELLO" class="hero" aria-label="Start">
-    <div class="screen-text">
-      <h1>Tamer Avcı</h1>
-      <p class="px cmdline-echo" aria-hidden="true">]<span id="boot-cmd">CATALOG</span></p>
-      <p class="px volume" aria-hidden="true">DISK VOLUME 254</p>
-      <nav class="px catalog" aria-label="Disk catalog">
-        <a href="#about"><span aria-hidden="true"> A 006 </span>About</a>
-        <a href="#working-on"><span aria-hidden="true"> A 002 </span>Working on</a>
-        <a href="#writing"><span aria-hidden="true"> A 002 </span>Writing</a>
-        <a href="#aws-experience"><span aria-hidden="true"> A 003 </span>AWS</a>
-        <a href="#contact"><span aria-hidden="true"> A 004 </span>Contact</a>
-        <a href="Tamer_Avci_resume.pdf" target="_blank" rel="noopener"><span aria-hidden="true"> T 002 </span>Resume</a>
-        <a href="/blog/"><span aria-hidden="true"> T 002 </span>Blog</a>
-        <a href="https://github.com/tameravci" target="_blank" rel="me noopener"><span aria-hidden="true"> T 002 </span>GitHub</a>
-        <a href="https://www.linkedin.com/in/tameravci" target="_blank" rel="me noopener"><span aria-hidden="true"> T 002 </span>LinkedIn</a>
-        <a href="https://x.com/tamerica_94" target="_blank" rel="me noopener"><span aria-hidden="true"> T 002 </span>X</a>
-        <button type="button" id="pic-file" aria-pressed="false"><span aria-hidden="true"> B 034 </span>Tamer.pic</button>
-      </nav>
-      <p class="px ready" aria-hidden="true">]<span class="cursor">&#x2592;</span></p>
+  <div class="mode-bar">
+    <div class="mode-switch" role="group" aria-label="Appearance">
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="apple2" aria-pressed="false">Apple II</button>
     </div>
-    <div class="pic" id="pic">
-      <div class="hgr" role="img" aria-label="Tamer Avcı at an Apple IIe computer, as a one-color hi-res picture"></div>
-      <img class="real" src="tamer.jpg" width="840" height="1152" alt="" loading="lazy">
-      <canvas width="140" height="192" hidden></canvas>
-    </div>
-    <div class="listing intro">
-      <p>Hello stranger! I'm Tamer and this is my humble landing page. If you're looking for my blog, head <a href="/blog/">this way</a>.</p>
-      <p>My <a href="Tamer_Avci_resume.pdf" target="_blank" rel="noopener">resume</a> is here (last updated in December 2026).</p>
-    </div>
-  </section>
-
-  <section id="about" data-file="ABOUT">
-    <h2 class="px"><span aria-hidden="true">]RUN </span><b>About</b></h2>
-    <div class="listing">
-      <p>I live in Seattle and run my own company, <a href="https://huntertechhq.com" target="_blank" rel="noopener">Hunter Technologies</a>, where I use agentic coding to build commercial software applications. Occasionally, I take on high-impact consulting projects with startups: short term, surgical strikes solving difficult technical problems.</p>
-      <p>Prior to this, I worked at <a href="https://aws.amazon.com" target="_blank" rel="noopener">Amazon Web Services (AWS)</a> as a Software Engineer where I focused on payments and security, building web-based distributed &amp; embedded systems. I designed and built many services that scaled cleanly and predictably, and were extensible and maintainable for other engineers. I collaborated closely with product and business teams, helping translate vague requirements into clear technical solutions so we built the right thing, not just the requested thing.</p>
-      <p>A niche specialty I picked up almost by accident: JavaCard applets and smart-card standards (GlobalPlatform, EMVCo, ISO 7816/14443, Mifare) for identity, transit and payments.</p>
-      <p>My roots are in Istanbul, Turkey, where I was born and raised, and where I attended Istanbul Erkek. I did my undergrad in Computer Science at Emory University in Atlanta.</p>
-      <p>Outside of work, I like tinkering with self-hosting and infrastructure. I'm a big Seattle sports fan. I like staying active, playing basketball, and exploring craft beers.</p>
-    </div>
-  </section>
-
-  <section id="working-on" data-file="WORKING ON">
-    <h2 class="px"><span aria-hidden="true">]RUN </span><b>Currently working on</b></h2>
-    <div class="listing">
-      <p>Lately I've been heads-down on <a href="https://joinheader.com" target="_blank" rel="noopener">Header</a>, which helps both you and your AI agents keep up with everything that matters, along with some of the other apps and services we offer at <a href="https://huntertechhq.com" target="_blank" rel="noopener">Hunter Technologies</a>.</p>
-    </div>
-  </section>
-
-  <section id="writing" data-file="WRITING">
-    <h2 class="px"><span aria-hidden="true">]RUN </span><b>Writing</b></h2>
-    <div class="listing">
-      <p>I infrequently write (somewhat interesting) stuff on my <a href="/blog/">blog</a> and frequently ramble about all sorts of random stuff on my <a href="https://twitter.com/tamerica_94" target="_blank" rel="noopener">twitter</a></p>
-    </div>
-  </section>
-
-  <section id="aws-experience" data-file="AWS">
-    <h2 class="px"><span aria-hidden="true">]RUN </span><b>AWS experience</b></h2>
-    <div class="listing">
-      <p>Some of the things that I helped build during my time at Amazon:</p>
-      <p><a href="https://www.aboutamazon.com/news/innovation-at-amazon/introducing-amazon-one-a-new-innovation-to-make-everyday-activities-effortless" target="_blank" rel="noopener">Amazon One</a> <span class="desc">The world's fastest, fully contactless biometric-based entry and payment system</span></p>
-      <p><a href="https://en.wikipedia.org/wiki/Amazon_Go" target="_blank" rel="noopener">Amazon Go</a> <span class="desc">The first-ever computer vision based checkoutless store</span></p>
-      <p><a href="https://en.wikipedia.org/wiki/Amazon_Books" target="_blank" rel="noopener">Amazon Books</a> <span class="desc">Amazon's physical retail bookstore</span></p>
-    </div>
-  </section>
-
-  <section id="contact" data-file="CONTACT">
-    <h2 class="px"><span aria-hidden="true">]RUN </span><b>Contact me</b></h2>
-    <div class="listing">
-      <p>tamer (at) tameravci (dot) com</p>
-      <p>For private communication, please encrypt your email with my PGP key below</p>
-      <div><pre tabindex="0" aria-label="PGP public key">-----BEGIN PGP PUBLIC KEY BLOCK-----
-xjMEXjDWDRYJKwYBBAHaRw8BAQdAwxrbNrAyLO2ZdU1hnnKBccEInEAGmr83
-xCfnlQTrMXvNI1RhbWVyIEF2Y8SxIDxhdmNpdGFtZXI5NEBnbWFpbC5jb20+
-wncEEBYKAB8FAl4w1g0GCwkHCAMCBBUICgIDFgIBAhkBAhsDAh4BAAoJEA8a
-W8WblQzyAqMBAOQ5k5K/r/NH1w1D+r9iruYiDU/8RrRvKFtchPjwh1jyAP4p
-WxV1OJv+0AfEK9KY4e7cFt+9136H2jWVvQfbZZTwAs44BF4w1g0SCisGAQQB
-l1UBBQEBB0BOvh/G/VE17HC1T9QLPDSDmLRb1dlVAzylad4djebuAgMBCAfC
-YQQYFggACQUCXjDWDQIbDAAKCRAPGlvFm5UM8lB9APwK6z9TSg3dZXTcu2Rb
-6USWDfUK178SZIYr3Y0uYZhLywD/f5AFVnCzpCYH/Z2Pn9DRi/5afwfRCZJq
-4I8eA/nFwQw==bjUj
------END PGP PUBLIC KEY BLOCK-----</pre></div>
-    </div>
-  </section>
-
-  <section id="prompt" class="prompt" aria-label="Command prompt">
-    <p class="hint">This prompt works. Try CATALOG or RUN ABOUT. BYE switches the computer off.</p>
-    <div class="px term">
-      <div id="log" role="log" aria-live="polite"></div>
-      <form id="basic" autocomplete="off">
-        <label for="basic-in" aria-label="Applesoft BASIC prompt">]</label><span class="field"><input id="basic-in" type="text" maxlength="60" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><span class="cursor" aria-hidden="true">&#x2592;</span></span>
-      </form>
-    </div>
-    <p class="tildes" aria-hidden="true">~<br>~<br>~<br>~</p>
-  </section>
-</main>
-
-<aside id="help" class="help" aria-label="Help" hidden>
-  <div class="help-body" tabindex="0">
-    <p>Move with the keyboard, or type a command after <kbd>:</kbd></p>
-    <dl>
-      <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>one line down or up</dd></div>
-      <div><dt><kbd>gg</kbd> <kbd>G</kbd></dt><dd>first line, last line</dd></div>
-      <div><dt><kbd>]]</kbd> <kbd>[[</kbd></dt><dd>next or previous section</dd></div>
-      <div><dt><kbd>/</kbd> <kbd>n</kbd> <kbd>N</kbd></dt><dd>search, next match, previous match</dd></div>
-      <div><dt><kbd>:e about</kbd></dt><dd>open a file from the catalog</dd></div>
-      <div><dt><kbd>:30</kbd></dt><dd>go to line 30</dd></div>
-      <div><dt><kbd>:set bg=light</kbd></dt><dd>the classroom colors (<kbd>bg=dark</kbd> to go back)</dd></div>
-      <div><dt><kbd>:colo amber</kbd></dt><dd>also <kbd>green</kbd> and <kbd>white</kbd></dd></div>
-      <div><dt><kbd>:set nonu</kbd></dt><dd>hide the line numbers</dd></div>
-      <div><dt><kbd>:q</kbd></dt><dd>close this help. Again, to switch the computer off</dd></div>
-    </dl>
   </div>
-  <div class="statusline"><span>help.txt [Help][RO]</span><button type="button" id="help-close">:q</button></div>
-</aside>
 
-<footer class="vim" aria-label="vim status">
-  <div class="statusline"><span id="sl-file">HELLO [RO]</span><span id="sl-pos">1,1</span><span id="sl-pct">Top</span></div>
-  <form id="ex" autocomplete="off">
-    <button type="button" id="msg" aria-live="polite">Type  :help&lt;Enter&gt;  for help</button>
-    <label id="ex-field" hidden><span id="ex-prefix">:</span><input id="ex-in" type="text" aria-label="vim command line" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
-  </form>
-</footer>
+  <div id="content">
+    <!-- Classic Masthead (default Dark / Light) -->
+    <header class="masthead">
+      <div class="masthead-side">
+        <nav class="toc" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#working-on">Currently working on</a>
+          <a href="#writing">Writing</a>
+          <a href="#aws-experience">AWS experience</a>
+          <a href="#contact">Contact me</a>
+        </nav>
+        <div class="social">
+          <a href="https://github.com/tameravci" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a href="https://www.linkedin.com/in/tameravci" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://x.com/tamerica_94" target="_blank" rel="me noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+        </div>
+      </div>
+      <img src="/profile.jpg?v=2" class="profile-image" width="1080" height="1440" alt="Tamer Avcı at an Apple IIe computer">
+    </header>
 
-<div id="off" class="off" aria-hidden="true" hidden><i></i></div>
-<div class="case" aria-hidden="true"></div>
-<div class="chin">
-  <a href="/classic/">Normal version</a>
-  <button type="button" id="inverse" aria-pressed="false">Inverse</button>
-  <span class="drive" aria-hidden="true">In use<i id="led"></i></span>
-</div>
-<script src="retro.js?v=1"></script>
+    <!-- Simplified Apple IIe Hero (shown only when Apple II mode is active) -->
+    <header class="retro-hero" aria-label="Apple IIe catalog">
+      <div class="screen-text">
+        <h1>Tamer Avcı</h1>
+        <p class="px cmdline-echo" aria-hidden="true">]CATALOG</p>
+        <p class="px volume" aria-hidden="true">DISK VOLUME 254</p>
+        <nav class="px catalog" aria-label="Disk catalog">
+          <a href="#about"><span aria-hidden="true"> A 006 </span>About</a>
+          <a href="#working-on"><span aria-hidden="true"> A 002 </span>Working on</a>
+          <a href="#writing"><span aria-hidden="true"> A 002 </span>Writing</a>
+          <a href="#aws-experience"><span aria-hidden="true"> A 003 </span>AWS</a>
+          <a href="#contact"><span aria-hidden="true"> A 004 </span>Contact</a>
+          <a href="/Tamer_Avci_resume.pdf" target="_blank" rel="noopener"><span aria-hidden="true"> T 002 </span>Resume</a>
+          <a href="/blog/"><span aria-hidden="true"> T 002 </span>Blog</a>
+          <a href="https://github.com/tameravci" target="_blank" rel="me noopener"><span aria-hidden="true"> T 002 </span>GitHub</a>
+          <a href="https://www.linkedin.com/in/tameravci" target="_blank" rel="me noopener"><span aria-hidden="true"> T 002 </span>LinkedIn</a>
+          <a href="https://x.com/tamerica_94" target="_blank" rel="me noopener"><span aria-hidden="true"> T 002 </span>X</a>
+        </nav>
+      </div>
+      <div class="pic" id="pic" title="Click or hover to reveal photo">
+        <div class="hgr" role="img" aria-label="Tamer Avcı at an Apple IIe computer, as a one-color hi-res picture"></div>
+        <img class="real" src="/tamer.jpg" width="840" height="1152" alt="" loading="lazy">
+        <canvas width="140" height="192" hidden></canvas>
+      </div>
+    </header>
+
+    <section class="retro-console" id="retro-console" aria-label="Applesoft BASIC console">
+      <div class="term">
+        <div id="retro-log" role="log" aria-live="polite"></div>
+        <form id="basic" autocomplete="off">
+          <label for="basic-in" aria-label="Applesoft BASIC prompt">]</label><span class="field"><input id="basic-in" type="text" value="RUN AWS" maxlength="60" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go"><span class="cursor" aria-hidden="true">&#x2592;</span></span><button type="submit" class="return-hint">PRESS RETURN</button>
+        </form>
+      </div>
+    </section>
+
+    <p>Hello stranger! I'm Tamer and this is my humble landing page. If you're looking for my blog, head <a href="/blog/">this way</a>.</p>
+    <p>My <a href="/Tamer_Avci_resume.pdf" target="_blank" rel="noopener">resume</a> is here (last updated in December 2026).</p>
+
+    <h3 id="about"><span class="run-prefix" aria-hidden="true">]RUN </span><span class="heading-label">About</span></h3>
+    <p>I live in Seattle and run my own company, <a href="https://huntertechhq.com" target="_blank" rel="noopener">Hunter Technologies</a>, where I build commercial software applications. Occasionally, I take on high-impact consulting projects with startups: short-term, surgical strikes to solve difficult technical problems.</p>
+    <p>Prior to this, I worked at <a href="https://aws.amazon.com" target="_blank" rel="noopener">Amazon Web Services (AWS)</a> as a Software Engineer, focusing on payments and security and building distributed web and embedded systems. I designed and built services that scaled cleanly and predictably and stayed maintainable for other engineers. I collaborated closely with product and business teams, helping translate vague requirements into clear technical solutions so we built the right thing, not just the requested thing.</p>
+    <p>A niche specialty I picked up almost by accident: JavaCard applets and smart-card standards (GlobalPlatform, EMVCo, ISO 7816/14443, MIFARE) for identity, transit, and payments.</p>
+    <p>My roots are in Istanbul, Turkey, where I was born and raised, and where I attended Istanbul Erkek. I did my undergrad in Computer Science at Emory University in Atlanta.</p>
+    <p>Outside of work, I tinker with self-hosting and infrastructure, follow Seattle sports, stay active, and explore craft beers.</p>
+
+    <h3 id="working-on"><span class="run-prefix" aria-hidden="true">]RUN </span><span class="heading-label">Currently working on</span></h3>
+    <p>Lately I've been heads-down on <a href="https://joinheader.com" target="_blank" rel="noopener">Header</a>, which helps both you and your AI agents keep up with everything that matters, alongside our other apps and services at <a href="https://huntertechhq.com" target="_blank" rel="noopener">Hunter Technologies</a>.</p>
+
+    <h3 id="writing"><span class="run-prefix" aria-hidden="true">]RUN </span><span class="heading-label">Writing</span></h3>
+    <p>I occasionally write (somewhat interesting) things on my <a href="/blog/">blog</a> and frequently ramble about all sorts of random stuff on <a href="https://x.com/tamerica_94" target="_blank" rel="noopener">X</a>.</p>
+
+    <h3 id="aws-experience"><span class="run-prefix" aria-hidden="true">]RUN </span><span class="heading-label">AWS experience</span></h3>
+    <p>Some of the things I helped build at Amazon:</p>
+    <ul>
+      <li><p><a href="https://www.aboutamazon.com/news/innovation-at-amazon/introducing-amazon-one-a-new-innovation-to-make-everyday-activities-effortless" target="_blank" rel="noopener">Amazon One</a> <span class="desc">The world's fastest, fully contactless biometric entry and payment system</span></p></li>
+      <li><p><a href="https://en.wikipedia.org/wiki/Amazon_Go" target="_blank" rel="noopener">Amazon Go</a> <span class="desc">The first-ever computer-vision-based checkoutless store</span></p></li>
+      <li><p><a href="https://en.wikipedia.org/wiki/Amazon_Books" target="_blank" rel="noopener">Amazon Books</a> <span class="desc">Amazon's physical retail bookstore</span></p></li>
+    </ul>
+
+    <h3 id="contact"><span class="run-prefix" aria-hidden="true">]RUN </span><span class="heading-label">Contact me</span></h3>
+    <p>tamer (at) tameravci (dot) com</p>
+    <p>For private communication, please encrypt your email with my PGP key below:</p>
+    <div class="pgp-key">
+      -----BEGIN PGP PUBLIC KEY BLOCK-----<br>
+      xjMEXjDWDRYJKwYBBAHaRw8BAQdAwxrbNrAyLO2ZdU1hnnKBccEInEAGmr83<br>
+      xCfnlQTrMXvNI1RhbWVyIEF2Y8SxIDxhdmNpdGFtZXI5NEBnbWFpbC5jb20+<br>
+      wncEEBYKAB8FAl4w1g0GCwkHCAMCBBUICgIDFgIBAhkBAhsDAh4BAAoJEA8a<br>
+      W8WblQzyAqMBAOQ5k5K/r/NH1w1D+r9iruYiDU/8RrRvKFtchPjwh1jyAP4p<br>
+      WxV1OJv+0AfEK9KY4e7cFt+9136H2jWVvQfbZZTwAs44BF4w1g0SCisGAQQB<br>
+      l1UBBQEBB0BOvh/G/VE17HC1T9QLPDSDmLRb1dlVAzylad4djebuAgMBCAfC<br>
+      YQQYFggACQUCXjDWDQIbDAAKCRAPGlvFm5UM8lB9APwK6z9TSg3dZXTcu2Rb<br>
+      6USWDfUK178SZIYr3Y0uYZhLywD/f5AFVnCzpCYH/Z2Pn9DRi/5afwfRCZJq<br>
+      4I8eA/nFwQw==bjUj<br>
+      -----END PGP PUBLIC KEY BLOCK-----
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const root = document.documentElement;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const modeButtons = document.querySelectorAll('.mode-switch button[data-mode]');
+    const pic = document.getElementById('pic');
+    let cancelBload = null;
+
+    function bload(ms) {
+      if (!pic || reduced.matches) return;
+      const c = pic.querySelector('canvas');
+      if (!c) return;
+      if (cancelBload) cancelBload();
+      const g = c.getContext('2d');
+      g.fillStyle = '#07130c';
+      g.fillRect(0, 0, 140, 192);
+      c.hidden = false;
+      const row = new Int16Array(8192).fill(-1);
+      const col = new Int16Array(8192);
+      for (let y = 0; y < 192; y++) {
+        for (let x = 0; x < 40; x++) {
+          const a = (y & 7) * 0x400 + ((y >> 3) & 7) * 0x80 + (y >> 6) * 0x28 + x;
+          row[a] = y;
+          col[a] = x;
+        }
+      }
+      let a = 0, t0 = null, id = 0;
+      const finish = () => { cancelAnimationFrame(id); c.hidden = true; cancelBload = null; };
+      cancelBload = finish;
+      id = requestAnimationFrame(function step(now) {
+        if (t0 === null) t0 = now;
+        const to = Math.min(8192, Math.round((now - t0) / ms * 8192));
+        for (; a < to; a++) {
+          if (row[a] >= 0 && col[a] >= 20) g.clearRect((col[a] - 20) * 7, row[a], 7, 1);
+        }
+        if (a < 8192) id = requestAnimationFrame(step);
+        else finish();
+      });
+    }
+
+    function applyMode(mode, save, animateApple) {
+      root.dataset.theme = mode;
+      document.body.classList.toggle('light-mode', mode === 'light');
+      modeButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode)));
+      if (save) {
+        try { localStorage.setItem('theme', mode); } catch (e) {}
+      }
+      if (mode === 'apple2' && animateApple) {
+        bload(650);
+      }
+    }
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => applyMode(btn.dataset.mode, true, true));
+    });
+
+    if (pic) {
+      pic.addEventListener('click', () => pic.classList.toggle('on'));
+    }
+
+    // Apply initial mode synced with inline pre-paint script
+    applyMode(root.dataset.theme || 'dark', false, false);
+
+    // Smooth section scrolling for both Classic TOC and Apple II catalog
+    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let frame = 0;
+    function stop() { cancelAnimationFrame(frame); frame = 0; }
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+      window.addEventListener(type, stop, { passive: true }));
+
+    function arrive(heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+      heading.classList.remove('arrived');
+      void heading.offsetWidth;
+      heading.classList.add('arrived');
+    }
+
+    function scrollToHash(hash) {
+      const heading = document.querySelector(hash);
+      if (!heading) return false;
+      stop();
+      history.pushState(null, '', hash);
+
+      const from = window.scrollY;
+      const limit = document.documentElement.scrollHeight - window.innerHeight;
+      const to = Math.max(0, Math.min(limit, from + heading.getBoundingClientRect().top - 32));
+      if (reduced.matches || Math.abs(to - from) < 2) {
+        window.scrollTo({ top: to, behavior: 'instant' });
+        arrive(heading);
+        return true;
+      }
+      const duration = Math.min(1100, 550 + Math.abs(to - from) * 0.45);
+      let start = null;
+      frame = requestAnimationFrame(function step(now) {
+        if (start === null) start = now;
+        const t = Math.min(1, (now - start) / duration);
+        window.scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' });
+        if (t < 1) frame = requestAnimationFrame(step);
+        else { frame = 0; arrive(heading); }
+      });
+      return true;
+    }
+
+    document.querySelectorAll('.toc a[href^="#"], .catalog a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!document.querySelector(link.hash)) return;
+        event.preventDefault();
+        scrollToHash(link.hash);
+      });
+    });
+
+    // Applesoft BASIC console in Apple II mode
+    const consoleBox = document.getElementById('retro-console');
+    const logEl = document.getElementById('retro-log');
+    const basicForm = document.getElementById('basic');
+    const basicIn = document.getElementById('basic-in');
+    const fieldEl = basicForm && basicForm.querySelector('.field');
+    const catalogLinks = [...document.querySelectorAll('.catalog a')];
+
+    const sectionMap = {
+      'ABOUT': '#about',
+      'WORKING ON': '#working-on',
+      'CURRENTLY WORKING ON': '#working-on',
+      'WRITING': '#writing',
+      'AWS': '#aws-experience',
+      'AWS EXPERIENCE': '#aws-experience',
+      'CONTACT': '#contact',
+      'CONTACT ME': '#contact',
+    };
+
+    const linkMap = {
+      'BLOG': { href: '/blog/', external: false },
+      'RESUME': { href: '/Tamer_Avci_resume.pdf', external: true },
+      'GITHUB': { href: 'https://github.com/tameravci', external: true },
+      'LINKEDIN': { href: 'https://www.linkedin.com/in/tameravci', external: true },
+      'X': { href: 'https://x.com/tamerica_94', external: true },
+      'TWITTER': { href: 'https://x.com/tamerica_94', external: true },
+    };
+
+    function printLine(text) {
+      if (!logEl) return;
+      const d = document.createElement('div');
+      d.textContent = text;
+      logEl.append(d);
+      while (logEl.children.length > 16) logEl.firstChild.remove();
+    }
+
+    function updateCaret() {
+      if (!fieldEl || !basicIn) return;
+      fieldEl.style.setProperty('--n', basicIn.selectionStart ?? basicIn.value.length);
+    }
+
+    function runBasic(raw) {
+      const cmd = raw.trim().toUpperCase();
+      if (!cmd) return;
+      if (/^CATALOG(,[SDV]\d+)*$/.test(cmd)) {
+        printLine('');
+        printLine('DISK VOLUME 254');
+        printLine('');
+        catalogLinks.forEach(a => printLine(a.textContent.toUpperCase()));
+        return printLine('');
+      }
+      if (cmd === 'HOME' || cmd === 'CLEAR' || cmd === 'CLS') {
+        logEl.textContent = '';
+        return;
+      }
+      if (/^(BYE|QUIT|EXIT|NORMAL|DARK)$/.test(cmd)) {
+        applyMode('dark', true, false);
+        return;
+      }
+      if (cmd === 'LIGHT' || cmd === 'INVERSE') {
+        applyMode('light', true, false);
+        return;
+      }
+      if (cmd === 'HGR') {
+        if (pic) pic.classList.remove('on');
+        return;
+      }
+      if (/^(HELP|\?)$/.test(cmd)) {
+        printLine('COMMANDS: CATALOG, RUN <SECTION>, EXEC BLOG, BLOAD TAMER.PIC, HGR, HOME, BYE');
+        return;
+      }
+      const mPrint = cmd.match(/^(?:PRINT|\?)\s+(.+)$/);
+      if (mPrint) {
+        const s = raw.trim().match(/"([^"]*)"?$/);
+        if (s) return printLine(s[1]);
+        if (/^[\d.+\-*/()\s]+$/.test(mPrint[1])) {
+          try {
+            const val = Function('"use strict";return (' + mPrint[1] + ')')();
+            if (typeof val === 'number' && Number.isFinite(val)) return printLine(String(val));
+          } catch (e) {}
+        }
+        return printLine('?SYNTAX ERROR');
+      }
+      const mRun = cmd.match(/^(?:(RUN|LOAD|EXEC|OPEN|BLOAD|BRUN)\s+)?(.+)$/);
+      if (mRun) {
+        const verb = mRun[1] || '';
+        const target = mRun[2].trim();
+        if (target === 'TAMER.PIC') {
+          if (pic) pic.classList.toggle('on', verb !== 'HGR');
+          return;
+        }
+        if (sectionMap[target]) {
+          scrollToHash(sectionMap[target]);
+          return;
+        }
+        if (linkMap[target]) {
+          const item = linkMap[target];
+          if (item.external) window.open(item.href, '_blank', 'noopener');
+          else location.href = item.href;
+          return;
+        }
+        if (verb) return printLine('FILE NOT FOUND');
+      }
+      printLine('?SYNTAX ERROR');
+    }
+
+    if (basicIn && basicForm && consoleBox) {
+      ['input', 'keyup', 'click', 'focus', 'select'].forEach(t => basicIn.addEventListener(t, updateCaret));
+      updateCaret();
+      consoleBox.addEventListener('click', e => {
+        if (e.target.closest('button')) return;
+        if (!String(getSelection())) basicIn.focus({ preventScroll: true });
+      });
+      basicForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const v = basicIn.value;
+        printLine(']' + v);
+        basicIn.value = '';
+        updateCaret();
+        runBasic(v);
+      });
+    }
+  })();
+  </script>
 </body>
 </html>

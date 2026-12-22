@@ -35,7 +35,6 @@ STATIC_ROOT_ITEMS = [
     "index.html",
     "classic",
     "retro.css",
-    "retro.js",
     "style.css",
     "blog.css",
     "blog.js",
@@ -310,7 +309,6 @@ def render_nav(current: str) -> str:
     return f"""<nav class="blog-nav" aria-label="Site navigation">
   <a class="nav-home" href="/blog/"{blog_attr}>/blog</a>
   <a href="/">Home</a>
-  <a href="/classic/">Classic</a>
   <a href="/blog/rss.xml">RSS</a>
 </nav>"""
 
@@ -412,7 +410,7 @@ def render_post_html(post: dict, prev_post: dict | None, next_post: dict | None)
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/blog.css?v=2">
 
   <script type="application/ld+json">{ld_json}</script>
@@ -454,7 +452,7 @@ def render_post_html(post: dict, prev_post: dict | None, next_post: dict | None)
       </form>
     </section>
   </div>
-  <script src="/blog.js?v=2"></script>{twitter_script}
+  <script src="/blog.js?v=3"></script>{twitter_script}
 </body>
 </html>
 """
@@ -534,7 +532,7 @@ def render_index_html(posts: list[dict]) -> str:
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
   <link rel="stylesheet" href="/blog.css?v=2">
 
   <script type="application/ld+json">{ld_json}</script>
@@ -559,7 +557,7 @@ def render_index_html(posts: list[dict]) -> str:
       {"".join(sections)}
     </main>
   </div>
-  <script src="/blog.js?v=2"></script>
+  <script src="/blog.js?v=3"></script>
 </body>
 </html>
 """

@@ -19,11 +19,7 @@
   (function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
-    if (saved) {
-      applyTheme(saved);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      applyTheme('light');
-    }
+    applyTheme(saved === 'light' ? 'light' : 'dark');
   })();
 
   /* --- Tag filtering on /blog/ index --- */

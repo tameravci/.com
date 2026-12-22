@@ -2,23 +2,23 @@
 
 > Founder of Hunter Technologies and former AWS software engineer based in Seattle, WA. Builds commercial software applications and occasionally takes on high-impact consulting projects.
 
-Tamer Avci is a software engineer and founder based in Seattle, Washington. He runs his own company, Hunter Technologies, where he uses agentic coding to build commercial software applications, and occasionally takes on short, high-impact consulting projects with startups solving difficult technical problems.
+Tamer Avci is a software engineer and founder based in Seattle, Washington. He runs his own company, Hunter Technologies, where he builds commercial software applications, and occasionally takes on short, high-impact consulting projects with startups solving difficult technical problems.
 
-He was previously a Software Engineer at Amazon Web Services (AWS), focused on payments and security across web-based distributed and embedded systems. He designed and built services that scaled cleanly and predictably and stayed extensible and maintainable for other engineers, and worked closely with product and business teams to turn vague requirements into clear technical solutions.
+He was previously a Software Engineer at Amazon Web Services (AWS), focused on payments and security across distributed web and embedded systems. He designed and built services that scaled cleanly and predictably and stayed maintainable for other engineers, and worked closely with product and business teams to turn vague requirements into clear technical solutions.
 
-He has a niche specialty in JavaCard applets and smart-card standards (GlobalPlatform, EMVCo, ISO 7816/14443, Mifare) for identity, transit, and payments. He was born and raised in Istanbul, Turkey, attended Istanbul Erkek Lisesi, and studied Computer Science at Emory University in Atlanta. Outside of work he tinkers with self-hosting and infrastructure, follows Seattle sports, plays basketball, and explores craft beers.
+He has a niche specialty in JavaCard applets and smart-card standards (GlobalPlatform, EMVCo, ISO 7816/14443, MIFARE) for identity, transit, and payments. He was born and raised in Istanbul, Turkey, attended Istanbul Erkek Lisesi, and studied Computer Science at Emory University in Atlanta. Outside of work he tinkers with self-hosting and infrastructure, follows Seattle sports, stays active, and explores craft beers.
 
 ## Currently working on
 - [Header](https://joinheader.com/): Helps both people and their AI agents keep up with everything that matters. For agents, it is an optimization layer: point Header at your agentic codebase and it continuously generates hypotheses to reduce token spend and improve reliability, runs experiments, and merges statistically significant wins back into the agent's harness configuration. For humans, it is an AI-native RSS reader.
 - [Hunter Technologies](https://huntertechhq.com/): The other apps and services Tamer builds and offers.
 
 ## AWS experience
-- [Amazon One](https://www.aboutamazon.com/news/innovation-at-amazon/introducing-amazon-one-a-new-innovation-to-make-everyday-activities-effortless): The world's fastest, fully contactless biometric-based entry and payment system
+- [Amazon One](https://www.aboutamazon.com/news/innovation-at-amazon/introducing-amazon-one-a-new-innovation-to-make-everyday-activities-effortless): The world's fastest, fully contactless biometric entry and payment system
 - [Amazon Go](https://en.wikipedia.org/wiki/Amazon_Go): The first-ever computer-vision-based checkoutless store
 - [Amazon Books](https://en.wikipedia.org/wiki/Amazon_Books): Amazon's physical retail bookstore
 
 ## Links
-- [Blog](https://tameravci.com/blog/): Infrequent writing on assorted topics (RSS: https://tameravci.com/blog/rss.xml)
+- [Blog](https://tameravci.com/blog/): Occasional writing on assorted topics (RSS: https://tameravci.com/blog/rss.xml)
 - [Twitter / X](https://twitter.com/tamerica_94): Frequent rambling about all sorts of random stuff
 - [GitHub](https://github.com/tameravci): Code and projects
 - [LinkedIn](https://www.linkedin.com/in/tameravci): Professional profile

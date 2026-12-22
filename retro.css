@@ -1,182 +1,386 @@
-@font-face { font-family: "Forty Column"; src: url(forty-column.woff2) format("woff2"); font-display: block; }
+@font-face {
+  font-family: "Forty Column";
+  src: url(/forty-column.woff2) format("woff2");
+  font-display: block;
+}
 
-/* One Apple II dot. The hero is 280 x 192 dots: 40 columns, 24 rows. */
-:root {
+/* --- Simplified Apple II mode (Option B: full-bleed phosphor screen, no bezel/vim/line-numbers) --- */
+:root[data-theme="apple2"] {
   --d: 3px;
-  --edge: 22px;
-  --chin: 58px;
-  --status: 56px;
-  --beige: #d6c99f; --beige-dark: #8d8057; --beige-ink: #2c2618; --bevel: #26231a;
-  --screen: #07130c; --ink: #a5efbb; --px: #4dff88; --dim: #35a862; --on-px: #04200f;
-  --dot-ground: var(--screen); --dot: var(--px);
+  --screen: #07130c;
+  --ink: #a5efbb;
+  --px: #4dff88;
+  --dim: #35a862;
+  --on-px: #04200f;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   color-scheme: dark;
-}
-:root[data-colors="amber"] { --screen: #150d02; --ink: #f7cf8a; --px: #ffb000; --dim: #b27b08; --on-px: #241600; }
-:root[data-colors="white"] { --screen: #0c0e12; --ink: #d5dbe6; --px: #f2f6ff; --dim: #8b95a8; --on-px: #10131a; }
-/* The classroom: the wall and the posters in the photo */
-:root[data-bg="light"] {
-  --screen: #dcdfe9; --ink: #23222b; --px: #1a1922; --dim: #5d5c6b; --on-px: #dcdfe9;
-  --dot-ground: #1a1922; --dot: #eef0f7; color-scheme: light;
+  background: var(--screen);
 }
 
-* { box-sizing: border-box; }
-html { background: var(--screen); scrollbar-color: var(--beige-dark) var(--beige); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--screen); color: var(--ink);
+:root[data-theme="apple2"] body {
+  background-color: var(--screen);
+  color: var(--ink);
   font: 400 1.0625rem/1.65 var(--mono);
-  padding: calc(var(--edge) + 34px) calc(var(--edge) + 16px) calc(var(--chin) + var(--status) + 40px);
+  padding: 24px 20px 64px;
 }
-::selection { background: var(--px); color: var(--on-px); }
-::highlight(search) { background: var(--dim); color: var(--screen); }
-::highlight(current) { background: var(--px); color: var(--on-px); }
-main { width: 100%; max-width: calc(280 * var(--d)); margin: 0 auto; }
 
-.px, h1 { font-family: "Forty Column", monospace; font-size: calc(8 * var(--d)); line-height: 1; font-weight: 400; text-transform: uppercase; white-space: pre; color: var(--px); margin: 0; -webkit-font-smoothing: none; }
-:root:not([data-bg="light"]) .px, :root:not([data-bg="light"]) h1 { text-shadow: 0 0 .4em color-mix(in srgb, var(--px) 32%, transparent); }
-
-a { color: var(--px); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-a:hover { background: var(--px); color: var(--on-px); text-decoration: none; }
-:root[data-bg="light"] a { color: #1d3fae; }
-:root[data-bg="light"] a:hover { background: #1d3fae; color: #fff; }
-:focus-visible { outline: 2px solid var(--px); outline-offset: 3px; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-
-/* --- The 40 x 24 screen --- */
-.hero { display: grid; grid-template-columns: repeat(2, calc(140 * var(--d))); }
-.screen-text { height: calc(192 * var(--d)); display: flex; flex-direction: column; }
-h1 { font-size: calc(16 * var(--d)); }
-/* The listing uses 2 px dots, so the name and the picture stay larger */
-.cmdline-echo, .volume, .catalog, .ready { font-size: 16px; }
-.cmdline-echo { margin-top: 26px; }
-.volume { margin: 18px 0 14px; }
-.catalog { display: grid; }
-.catalog a, .catalog button, .catalog a:visited { display: block; width: 280px; padding: 4px 0; color: var(--px); text-decoration: none; text-transform: uppercase; white-space: pre; line-height: 1; }
-:root[data-bg="light"] .catalog a { color: var(--px); }
-.catalog a:hover, .catalog button:hover, .catalog a:focus-visible, .catalog button:focus-visible, .catalog [aria-pressed="true"],
-:root[data-bg="light"] .catalog a:hover, :root[data-bg="light"] .catalog a:focus-visible { background: var(--px); color: var(--on-px); text-shadow: none; outline: none; }
-.ready { margin-top: 14px; }
-.cursor { animation: flash .54s steps(1) infinite; }
-@keyframes flash { 50% { opacity: 0; } }
-
-.pic { position: relative; width: calc(140 * var(--d)); height: calc(192 * var(--d)); background: var(--dot-ground); cursor: pointer; }
-.pic > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hgr { background: var(--dot); -webkit-mask: url(tamer-hgr.png) 0 0 / 100% 100%; mask: url(tamer-hgr.png) 0 0 / 100% 100%; image-rendering: pixelated; }
-.pic canvas { image-rendering: pixelated; pointer-events: none; }
-/* The color photo comes in one text row at a time: 24 rows */
-.real { object-fit: cover; clip-path: inset(0 0 100% 0); transition: clip-path .6s steps(24); }
-.pic.on .real { clip-path: inset(0); }
-@media (hover: hover) { .pic:hover .real { clip-path: inset(0); } }
-
-/* --- Listings: BASIC line numbers, which vim can jump to --- */
-main { counter-reset: line; }
-section { scroll-margin-top: 64px; }
-section + section { margin-top: 4.5rem; }
-h2.px { margin: 0 0 1.5rem; white-space: pre-wrap; }
-h2 b { font-weight: 400; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--px); color: var(--on-px); text-shadow: none; box-shadow: 0 0 0 var(--d) var(--px); }
-h2:focus { outline: none; }
-.intro { grid-column: 1 / -1; margin-top: 2.5rem; }
-/* "]RUN " is 5 columns of 7 dots, and each letter starts 1 dot in: text and heading share a left edge */
-.listing { padding-left: calc(36 * var(--d)); }
-.listing > * { position: relative; margin: 0 0 1.1em; max-width: 72ch; counter-increment: line 10; }
-.listing > *::before { content: counter(line); position: absolute; right: calc(100% + 7 * var(--d)); top: .42em; font: 400 calc(8 * var(--d) * .6667)/1 "Forty Column", monospace; color: var(--dim); }
-.nonu .listing { padding-left: 0; }
-.nonu .listing > *::before { content: none; }
-.desc { color: var(--dim); }
-.listing pre { margin: 0; font: inherit; font-size: .82em; line-height: 1.5; overflow-x: auto; max-width: 100%; }
-
-/* Poster cards from the classroom wall */
-:root[data-bg="light"] h2 b { color: #17161d; background: var(--card); box-shadow: 0 0 0 calc(2 * var(--d)) var(--card); }
-#about { --card: #5b9bd5; } #working-on { --card: #f5c91f; } #writing { --card: #7fc241; } #aws-experience { --card: #f08a24; } #contact { --card: #c98bd9; }
-
-/* --- The live prompt --- */
-.hint { margin: 0 0 1.25rem; color: var(--dim); }
-.term { --d: 2px; min-height: calc(16 * var(--d)); white-space: normal; cursor: text; }
-#log > div { min-height: calc(8 * var(--d)); white-space: pre-wrap; overflow-wrap: anywhere; }
-#basic { display: flex; }
-.field { position: relative; flex: 1; height: calc(8 * var(--d)); --n: 0; }
-.field input { scroll-margin: 80px 0 calc(var(--chin) + var(--status) + 48px); position: absolute; inset: 0; width: 100%; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; text-transform: uppercase; caret-color: transparent; outline: none; border-radius: 0; text-shadow: inherit; }
-.field .cursor { position: absolute; left: calc(var(--n) * 7 * var(--d)); top: 0; pointer-events: none; }
-.tildes { margin: 2rem 0 0; color: var(--dim); }
-
-/* --- vim --- */
-.vim, .help { position: fixed; z-index: 2; left: var(--edge); right: var(--edge); background: var(--screen); font-size: .875rem; line-height: 28px; }
-.vim { bottom: var(--chin); height: var(--status); }
-.statusline { display: flex; gap: 1.5ch; padding: 0 20px; background: var(--px); color: var(--on-px); white-space: nowrap; }
-.statusline > :first-child { flex: 1; overflow: hidden; text-overflow: ellipsis; }
-/* vim dims the status line of the window that is not active */
-.help:not([hidden]) ~ .vim .statusline { background: var(--screen); color: var(--px); box-shadow: inset 0 1px var(--dim), inset 0 -1px var(--dim); }
-#sl-pos { min-width: 8ch; } #sl-pct { min-width: 4ch; }
-#ex { padding: 0 20px; height: 28px; }
-#msg { display: block; width: 100%; white-space: pre; overflow: hidden; text-overflow: ellipsis; line-height: 28px; }
-#msg.err { color: #ff7b6b; } :root[data-bg="light"] #msg.err { color: #a81f10; }
-#ex-field:not([hidden]) { display: flex; }
-#ex-in { flex: 1; min-width: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; line-height: 28px; outline: none; border-radius: 0; caret-color: var(--px); }
-html:not(.js) .vim, html:not(.js) #basic, html:not(.js) .hint, html:not(.js) #inverse { display: none; }
-.help { bottom: calc(var(--chin) + var(--status)); }
-.help-body { max-height: min(60vh, 24rem); overflow: auto; padding: 14px 20px; line-height: 1.7; border-top: 1px solid var(--dim); }
-.help-body p, .help-body dl { margin: 0 auto .6em; max-width: calc(280 * var(--d)); }
-.help dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 0 2rem; }
-.help dl > div { display: grid; grid-template-columns: 15ch 1fr; }
-.help dd { margin: 0; }
-kbd { font: inherit; color: var(--px); }
-
-/* Power off: the picture falls into a line, then a dot */
-.off { position: fixed; z-index: 2; inset: var(--edge) var(--edge) var(--chin); overflow: hidden; }
-.off::before, .off::after { content: ""; position: absolute; left: 0; right: 0; height: 50.5%; background: #050706; }
-.off::before { top: 0; transform-origin: top; } .off::after { bottom: 0; transform-origin: bottom; }
-.off i { position: absolute; z-index: 1; left: 0; right: 0; top: calc(50% - 2px); height: 4px; border-radius: 4px; background: #f2fff6; opacity: 0; }
-.off:not([hidden])::before, .off:not([hidden])::after { animation: shutter .24s cubic-bezier(.5, 0, .75, 0) both; }
-.off:not([hidden]) i { animation: beam .5s .2s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes shutter { from { transform: scaleY(0); } }
-@keyframes beam { 0% { opacity: 1; transform: none; } 70% { opacity: 1; transform: scaleX(.008); } 100% { opacity: 0; transform: scaleX(.004); } }
-
-/* --- The monitor around it --- */
-.case { position: fixed; z-index: 3; inset: var(--edge) var(--edge) var(--chin); border-radius: 26px; pointer-events: none; box-shadow: 0 0 0 9px var(--bevel), 0 0 0 100vmax var(--beige), inset 0 0 70px rgb(0 0 0 / .5); }
-:root:not([data-bg="light"]) .case { background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / .13) 2px 3px); }
-:root[data-bg="light"] .case { box-shadow: 0 0 0 9px var(--bevel), 0 0 0 100vmax var(--beige), inset 0 0 40px rgb(30 30 60 / .16); }
-.chin { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; height: calc(var(--chin) - 9px); padding: 0 calc(var(--edge) + 10px); display: flex; align-items: center; gap: 1.5rem; color: var(--beige-ink); font-size: .8125rem; white-space: nowrap; }
-.chin a, :root[data-bg="light"] .chin a { color: var(--beige-ink); margin-right: auto; }
-.chin a:hover, :root[data-bg="light"] .chin a:hover { background: var(--beige-ink); color: var(--beige); }
-.chin :focus-visible { outline-color: var(--beige-ink); }
-#inverse { min-height: 30px; padding: 0 14px; border-radius: 4px; background: #b5a779; box-shadow: 0 2px 0 var(--beige-dark), 0 3px 5px rgb(60 50 20 / .35); transition: transform .12s ease-out, box-shadow .12s ease-out; }
-#inverse:hover { background: #c0b284; }
-#inverse:active, #inverse[aria-pressed="true"] { transform: translateY(2px); box-shadow: 0 0 0 var(--beige-dark), inset 0 1px 3px rgb(60 50 20 / .5); }
-.drive { display: flex; align-items: center; gap: .6em; }
-.drive i { width: 13px; height: 7px; border-radius: 2px; background: #5a1c14; }
-.drive i.on { background: #ff4a2e; box-shadow: 0 1px 6px rgb(255 74 46 / .8); }
-
-/* Boot: rows are hidden, then printed by the script */
-.booting .screen-text > *, .booting .catalog > *, .booting .intro { visibility: hidden; }
-.booting .screen-text > .shown, .booting .catalog > .shown { visibility: visible; }
-.booting .catalog { visibility: visible !important; }
-
-@media (max-width: 960px), (max-height: 640px) and (min-width: 700px) {
-  :root { --d: 2px; }
-  main { max-width: 42rem; }
-  .catalog a, .catalog button { padding: 3px 0; }
-  .volume { margin: 10px 0 7px; } .cmdline-echo { margin-top: 10px; } .ready { margin-top: 8px; }
-  .hero { justify-content: space-between; }
+:root[data-theme="apple2"] ::selection {
+  background: var(--px);
+  color: var(--on-px);
 }
+
+:root[data-theme="apple2"] .mode-bar,
+:root[data-theme="apple2"] #content {
+  max-width: calc(280 * var(--d));
+}
+
+:root[data-theme="apple2"] #content {
+  margin-top: 1.25rem;
+}
+
+/* Switcher styled in phosphor green */
+:root[data-theme="apple2"] .mode-switch {
+  border-color: var(--dim);
+  font-family: var(--mono);
+}
+
+:root[data-theme="apple2"] .mode-switch button {
+  color: var(--dim);
+}
+
+:root[data-theme="apple2"] .mode-switch button:hover {
+  color: var(--px);
+}
+
+:root[data-theme="apple2"] .mode-switch button[aria-pressed="true"] {
+  background: var(--px);
+  color: var(--on-px);
+}
+
+:root[data-theme="apple2"] .mode-switch button:focus-visible {
+  outline-color: var(--px);
+}
+
+/* Swap classic masthead for the Apple IIe catalog + hi-res portrait hero */
+:root[data-theme="apple2"] .masthead {
+  display: none;
+}
+
+:root[data-theme="apple2"] .retro-hero {
+  display: grid;
+  grid-template-columns: repeat(2, calc(140 * var(--d)));
+  margin-bottom: 1.75rem;
+}
+
+:root[data-theme="apple2"] .px,
+:root[data-theme="apple2"] #content .retro-hero h1 {
+  font-family: "Forty Column", monospace;
+  font-size: calc(8 * var(--d));
+  line-height: 1;
+  font-weight: 400;
+  text-transform: uppercase;
+  white-space: pre;
+  color: var(--px);
+  margin: 0;
+  -webkit-font-smoothing: none;
+  text-shadow: 0 0 0.4em color-mix(in srgb, var(--px) 32%, transparent);
+}
+
+:root[data-theme="apple2"] #content .retro-hero h1 {
+  font-size: calc(16 * var(--d));
+  margin-top: 0;
+}
+
+:root[data-theme="apple2"] .screen-text {
+  height: calc(192 * var(--d));
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-theme="apple2"] .cmdline-echo,
+:root[data-theme="apple2"] .volume,
+:root[data-theme="apple2"] .catalog,
+:root[data-theme="apple2"] .ready {
+  font-size: 16px;
+}
+
+:root[data-theme="apple2"] .cmdline-echo { margin-top: 26px; }
+:root[data-theme="apple2"] .volume { margin: 18px 0 14px; }
+:root[data-theme="apple2"] .ready { margin-top: 14px; }
+
+:root[data-theme="apple2"] .catalog {
+  display: grid;
+}
+
+:root[data-theme="apple2"] .catalog a,
+:root[data-theme="apple2"] .catalog a:visited {
+  display: block;
+  width: 280px;
+  padding: 4px 0;
+  color: var(--px);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: pre;
+  line-height: 1;
+}
+
+:root[data-theme="apple2"] .catalog a:hover,
+:root[data-theme="apple2"] .catalog a:focus-visible {
+  background: var(--px);
+  color: var(--on-px);
+  text-shadow: none;
+  outline: none;
+}
+
+:root[data-theme="apple2"] .cursor {
+  animation: flash 0.54s steps(1) infinite;
+}
+
+@keyframes flash {
+  50% { opacity: 0; }
+}
+
+:root[data-theme="apple2"] .pic {
+  position: relative;
+  width: calc(140 * var(--d));
+  height: calc(192 * var(--d));
+  background: var(--screen);
+  cursor: pointer;
+}
+
+:root[data-theme="apple2"] .pic > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+:root[data-theme="apple2"] .hgr {
+  background: var(--px);
+  -webkit-mask: url(tamer-hgr.png) 0 0 / 100% 100%;
+  mask: url(tamer-hgr.png) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+:root[data-theme="apple2"] .pic canvas {
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+:root[data-theme="apple2"] .real {
+  object-fit: cover;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.6s steps(24);
+}
+
+:root[data-theme="apple2"] .pic.on .real {
+  clip-path: inset(0);
+}
+
+@media (hover: hover) {
+  :root[data-theme="apple2"] .pic:hover .real {
+    clip-path: inset(0);
+  }
+}
+
+/* Live Applesoft BASIC console in Apple II mode */
+:root[data-theme="apple2"] .retro-console {
+  display: block;
+  margin: 0 0 2.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--dim) 55%, transparent);
+  background: color-mix(in srgb, var(--px) 4%, var(--screen));
+  cursor: text;
+}
+
+:root[data-theme="apple2"] .retro-console .hint {
+  margin: 0 0 0.65rem;
+  font-size: 0.85em;
+  color: var(--dim);
+}
+
+:root[data-theme="apple2"] .retro-console .term {
+  font-family: "Forty Column", monospace;
+  font-size: 16px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--px);
+  -webkit-font-smoothing: none;
+  text-shadow: 0 0 0.4em color-mix(in srgb, var(--px) 32%, transparent);
+}
+
+:root[data-theme="apple2"] #retro-log > div {
+  min-height: 1.3em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="apple2"] #basic {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+:root[data-theme="apple2"] #basic label {
+  margin-right: -0.65rem;
+}
+
+:root[data-theme="apple2"] #basic .field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  --n: 0;
+}
+
+:root[data-theme="apple2"] #basic .return-hint {
+  font: 400 0.78rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--dim) 60%, transparent);
+  padding: 0.35em 0.6em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+:root[data-theme="apple2"] #basic .return-hint:hover {
+  color: var(--on-px);
+  background: var(--px);
+  border-color: var(--px);
+}
+
+:root[data-theme="apple2"] #basic input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: uppercase;
+  caret-color: transparent;
+  outline: none;
+  text-shadow: inherit;
+}
+
+:root[data-theme="apple2"] #basic .cursor {
+  position: absolute;
+  left: calc(var(--n) * 14px);
+  top: 0;
+  pointer-events: none;
+}
+
+/* Section headings & prose in Apple II mode */
+:root[data-theme="apple2"] #content h3 {
+  font-family: "Forty Column", monospace;
+  font-size: calc(8 * var(--d));
+  line-height: 1.25;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--px);
+  margin: 3.2rem 0 1.25rem;
+  -webkit-font-smoothing: none;
+  text-shadow: 0 0 0.4em color-mix(in srgb, var(--px) 32%, transparent);
+}
+
+:root[data-theme="apple2"] .run-prefix {
+  display: inline;
+  white-space: pre;
+}
+
+:root[data-theme="apple2"] #content h3 .heading-label {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: var(--px);
+  color: var(--on-px);
+  text-shadow: none;
+  box-shadow: 0 0 0 var(--d) var(--px);
+}
+
+:root[data-theme="apple2"] #content p,
+:root[data-theme="apple2"] #content ul {
+  line-height: 1.65;
+  max-width: 72ch;
+}
+
+:root[data-theme="apple2"] #content ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+:root[data-theme="apple2"] a,
+:root[data-theme="apple2"] a:visited {
+  color: var(--px);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+:root[data-theme="apple2"] a:hover {
+  background: var(--px);
+  color: var(--on-px);
+  text-decoration: none;
+}
+
+:root[data-theme="apple2"] .desc {
+  color: var(--dim);
+  font-size: 0.92em;
+}
+
+:root[data-theme="apple2"] .pgp-key {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+@media (max-width: 960px) {
+  :root[data-theme="apple2"] {
+    --d: 2px;
+  }
+  :root[data-theme="apple2"] .mode-bar,
+  :root[data-theme="apple2"] #content {
+    max-width: 42rem;
+  }
+  :root[data-theme="apple2"] .retro-hero {
+    justify-content: space-between;
+  }
+  :root[data-theme="apple2"] .catalog a { padding: 3px 0; }
+  :root[data-theme="apple2"] .volume { margin: 10px 0 7px; }
+  :root[data-theme="apple2"] .cmdline-echo { margin-top: 10px; }
+  :root[data-theme="apple2"] .ready { margin-top: 8px; }
+}
+
 @media (max-width: 640px) {
-  :root { --edge: 9px; --chin: 50px; }
-  body { font-size: 1rem; line-height: 1.6; padding: calc(var(--edge) + 24px) calc(var(--edge) + 14px) calc(var(--chin) + var(--status) + 28px); }
-  .case { border-radius: 18px; box-shadow: 0 0 0 4px var(--bevel), 0 0 0 100vmax var(--beige), inset 0 0 40px rgb(0 0 0 / .4); }
-  .hero { grid-template-columns: 100%; justify-items: start; }
-  .screen-text { height: auto; }
-  .catalog a, .catalog button { width: 100%; padding: 7px 0; }
-  .catalog { width: calc(100vw - 2 * var(--edge) - 28px); }
-  .ready { display: none; }
-  .pic { margin-top: 1.5rem; }
-  .intro { margin-top: 1.75rem; }
-  .listing { padding-left: 0; }
-  .listing > *::before { position: static; display: block; margin-bottom: .45em; }
-  .statusline, #ex { padding-inline: 14px; }
-  .chin { gap: .9rem; padding-inline: 14px; }
-  .drive { font-size: 0; gap: 0; }
-  section + section { margin-top: 3.5rem; }
+  :root[data-theme="apple2"] body {
+    font-size: 0.98rem;
+    padding: 18px 16px 48px;
+  }
+  :root[data-theme="apple2"] .retro-hero {
+    grid-template-columns: 100%;
+    justify-items: start;
+  }
+  :root[data-theme="apple2"] .screen-text {
+    height: auto;
+  }
+  :root[data-theme="apple2"] .catalog a {
+    width: 100%;
+    padding: 6px 0;
+  }
+  :root[data-theme="apple2"] .ready {
+    display: none;
+  }
+  :root[data-theme="apple2"] .pic {
+    margin-top: 1.5rem;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
-  .real, #inverse { transition: none; }
+  :root[data-theme="apple2"] .cursor { animation: none; }
+  :root[data-theme="apple2"] .real { transition: none; }
 }

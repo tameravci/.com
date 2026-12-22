@@ -131,7 +131,7 @@ a:visited {
   color: #551A8B;
 }
 
-/* --- Theme Switcher --- */
+/* --- Theme Switcher (blog/admin emoji toggle + homepage 3-way pill) --- */
 .theme-switcher {
     position: absolute;
     top: 15px;
@@ -147,6 +147,77 @@ a:visited {
         right: 0;
         text-align: right;
     }
+}
+
+.mode-bar {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 31.25em;
+  margin: 0 auto 0.5em auto;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #2c2c2c;
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  font-size: 0.72em;
+  line-height: 1;
+}
+
+.mode-switch button {
+  font: inherit;
+  color: #8a8a8a;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.42em 0.78em;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.mode-switch button:hover {
+  color: #e0e0e0;
+}
+
+.mode-switch button[aria-pressed="true"] {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.mode-switch button:focus-visible {
+  outline: 2px solid #bb86fc;
+  outline-offset: 2px;
+}
+
+.light-mode .mode-switch {
+  border-color: #ddd;
+}
+
+.light-mode .mode-switch button {
+  color: #666;
+}
+
+.light-mode .mode-switch button:hover {
+  color: #222;
+}
+
+.light-mode .mode-switch button[aria-pressed="true"] {
+  background: #ececec;
+  color: #111;
+}
+
+.light-mode .mode-switch button:focus-visible {
+  outline-color: #0000EE;
+}
+
+/* Hide the Apple II hero & console in classic light/dark modes */
+.retro-hero,
+.retro-console,
+.run-prefix {
+  display: none;
 }
 /* --- Social icons --- */
 .social {
